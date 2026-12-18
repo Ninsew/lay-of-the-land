@@ -22,6 +22,7 @@ local API_PATTERNS = { "biome", "terrain", "environment", "habitat", "landscape"
 local BIOME_WORDS = {
     "biome", "forest", "marsh", "wasteland", "desert", "snow",
     "mountain", "haunted", "underground", "city", "volcanic",
+    "water", "swim", "underwater", "luffa",
 }
 
 -- Seed list from the build plan (unverified).
