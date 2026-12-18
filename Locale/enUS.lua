@@ -43,6 +43,17 @@ L["WHERE_FMT"] = "Map %s (%s) | Zone: %s | Subzone: %s | Instance: %s (%s)"
 L["NONE"] = "none"
 L["WHERE_BIOMES_FMT"] = "Biomes: %s | from: %s (%s, %s)"
 
+-- Pill tooltip
+L["SOURCE_TABLE"] = "From map data"
+L["SOURCE_NONE"] = "No biome data for this place"
+L["TOOLTIP_LIKELY"] = "~ means the biome comes from map data that has not been confirmed in game yet."
+L["ITEM_ACTIVE_FMT"] = "%s - active"
+L["ITEM_NEEDS_FMT"] = "%s - needs %s"
+L["ITEM_UNKNOWN_FMT"] = "%s - needs %s (biome here unknown)"
+L["HINT_MOVE"] = "Shift+drag to move"
+L["HINT_LOCKED"] = "Locked (/lotl unlock to move)"
+L["HINT_RIGHTCLICK"] = "Right-click: settings"
+
 -- Words the game uses for each biome in item tooltips (enUS).
 -- Matched case-insensitively against tooltip lines. Provisional until the
 -- probe shows the exact tooltip wording. Locale files loaded after this one

@@ -12,3 +12,5 @@ Data\Biomes.lua
 Data\Items.lua
 Data\Areas.lua
 Detect.lua
+Gear.lua
+UI\Pill.lua

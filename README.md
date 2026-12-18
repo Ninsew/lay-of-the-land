@@ -3,7 +3,7 @@
 A WoW Forever addon that shows which biome you are standing in, and whether
 your biome gear (trinkets, seals, rings, cloaks) is active right now.
 
-**Status:** detection works (`/lotl where`); no on-screen indicator yet.
+**Status:** detection and the minimap pill work; no settings panel or toasts yet.
 
 Biome data is seeded from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1)
 and marked unverified until confirmed in game.
