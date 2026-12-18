@@ -1,0 +1,12 @@
+## Interface: 16001, 16002, 16003
+## Title: Lay of the Land
+## Notes: See which biome you're in and which of your trinkets are actually working right now.
+## Author: Ninsew
+## Version: @project-version@
+## SavedVariables: LayOfTheLandDB
+## SavedVariablesPerCharacter: LayOfTheLandCharDB
+
+Locale\enUS.lua
+Core.lua
+Data\Biomes.lua
+Data\Items.lua
