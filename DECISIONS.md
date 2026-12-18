@@ -52,3 +52,20 @@ Client 1.60.1 build 71542, interface 16001. Equipped: The Desert Rose (274648).
 - **Stats:** `GetUnitSpeed` run speed is measurable (7.14 on foot). Mounted
   run speed in vs. out of a desert is a direct check of whether The Desert
   Rose is active.
+
+### Probe runs 2-4: Burning Steppes, Dun Morogh, Ironforge (2026-12-18)
+All outside any desert, The Desert Rose equipped, mounted.
+
+- **Speed baseline:** mounted ground run speed is 11.20 (7.0 x 1.60) in Burning
+  Steppes and Ironforge, i.e. no Desert Rose bonus. On foot it is 7.14. Inside
+  a desert an active Desert Rose should give about 11.98 (x1.07). Flying
+  (Dun Morogh) reports current speed 30.4 but run speed 7.14, so only ground
+  mounts are a usable check.
+- **Tooltip and auras:** identical in all four runs (same green line, no
+  biome aura). Still no in-biome comparison.
+- **Area IDs are not subzones.** `GetExploredAreaIDsAtPosition` returns
+  map-overlay areas: in Kharanos it returned 1537 "Ironforge"; in Burning
+  Steppes it returned "Morgan's Vigil" while the subzone text was empty; in
+  Ironforge city it returned nothing. Area IDs are supporting data only.
+  Strategy D must key on `uiMapID` + subzone text (with a reverse lookup to
+  English keys), as plan section 4.3 already says.
