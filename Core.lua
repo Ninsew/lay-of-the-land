@@ -183,9 +183,12 @@ function LotL:PrintWhere()
         tostring(ctx.instanceID or L["NONE"]), tostring(ctx.instanceType or "?")))
     if self.GetCurrentBiomes then
         local result = self:GetCurrentBiomes()
-        if result then
-            self:Print(table.concat(result.biomes or {}, ", "), "|", result.source, "|", result.confidence)
-        end
+        local names = {}
+        for i, id in ipairs(result.biomes) do names[i] = ns.ColoredBiomeName(id) end
+        if #names == 0 then names[1] = "|cff999999" .. L["BIOME_UNKNOWN"] .. "|r" end
+        self:Print(L["WHERE_BIOMES_FMT"]:format(
+            table.concat(names, " · "), tostring(result.key or "-"),
+            tostring(result.matchedBy), tostring(result.confidence)))
     end
 end
 

@@ -41,6 +41,7 @@ L["DEBUG_OFF"] = "Debug output off."
 L["SETTINGS_NOT_READY"] = "Settings are not available yet."
 L["WHERE_FMT"] = "Map %s (%s) | Zone: %s | Subzone: %s | Instance: %s (%s)"
 L["NONE"] = "none"
+L["WHERE_BIOMES_FMT"] = "Biomes: %s | from: %s (%s, %s)"
 
 -- Words the game uses for each biome in item tooltips (enUS).
 -- Matched case-insensitively against tooltip lines. Provisional until the

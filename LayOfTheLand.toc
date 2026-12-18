@@ -10,3 +10,5 @@ Locale\enUS.lua
 Core.lua
 Data\Biomes.lua
 Data\Items.lua
+Data\Areas.lua
+Detect.lua
