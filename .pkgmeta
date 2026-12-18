@@ -1,0 +1,7 @@
+package-as: LayOfTheLand
+
+ignore:
+  - tools
+  - DECISIONS.md
+  - CURSEFORGE.md
+  - CHANGELOG.md
