@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (2026-12-18)
 - World map: point at a zone to see its biomes under the area name, also with OpenMap. Towns with biomes of their own (Gadgetzan, Everlook...) show theirs on the zone's map. Turn it off in the settings.
 - Fixed: places whose name the game sends with a stray space could miss their own biomes.
 - Swap hints: when a biome item in your bags is active here and the biome item you wear in that slot is not, an amber button appears next to the indicator. Click it to swap (out of combat only, never automatic). The zone banner mentions it too. Turn it off in the settings.

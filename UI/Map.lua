@@ -109,7 +109,13 @@ local function Create()
         elapsed = elapsed + dt
         if elapsed < INTERVAL then return end
         elapsed = 0
-        Update()
+        -- Another map addon may change things under us: report once and stop,
+        -- instead of an error every few frames.
+        local ok, err = pcall(Update)
+        if not ok then
+            line:Hide()
+            geterrorhandler()(err)
+        end
     end)
 end
 
