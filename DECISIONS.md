@@ -69,3 +69,19 @@ All outside any desert, The Desert Rose equipped, mounted.
   Ironforge city it returned nothing. Area IDs are supporting data only.
   Strategy D must key on `uiMapID` + subzone text (with a reverse lookup to
   English keys), as plan section 4.3 already says.
+
+### Probe runs 5-6: Luffa on land vs. swimming, Loch Modan (2026-12-18)
+Luffa (19141): `Use: Removes 1 Bleed effect. While in or on Water, removes all
+Bleed, Disease, and Poison effects. (5 Min Cooldown)`.
+
+- Tooltip text and color (0, 1, 0) are **identical** on land and while
+  swimming (`IsSwimming()` true), in both the hidden tooltip and
+  `C_TooltipInfo`. No aura appears in water. Watch mode saw no aura change and
+  no water-related event (only `MIRROR_TIMER_START/STOP` for breath).
+- Caveat: this is a *Use* effect, which the game may only check when used.
+  The Desert Rose is an *Equip* effect and might still behave differently.
+- **Leaning:** conditional effects do not seem to show their state in
+  tooltips or auras. If the Tanaris run confirms this for The Desert Rose,
+  the strategy is **D (area table) for the biome**, plus tooltip **parsing**
+  (the "in <Biome> areas" phrase) to learn which biome each item needs, and
+  stat checks (speed, AP) as an optional live confirmation.
