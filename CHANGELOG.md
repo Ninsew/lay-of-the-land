@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-18)
 - Riverglades, Mount Hyjal, Shen'dralas, Zephras Isle and every other Forever place now match by map and area ID, so they work in every client language.
 - `/lotl ids` (developer): finds map and area IDs for places that are only known by name.
 - README shows screenshots.
