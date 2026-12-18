@@ -157,6 +157,9 @@ local function Build()
         LotL:Print(L["POSITION_RESET"])
     end)
 
+    Header(panel, L["OPT_HEADER_MAP"], x, y - 222)
+    Checkbox(panel, "mapBiomes", L["OPT_MAP"], L["OPT_MAP_TIP"], x, y - 240)
+
     local x2 = 320
     Header(panel, L["OPT_HEADER_BANNER"], x2, y)
     Checkbox(panel, "toasts", L["OPT_TOASTS"], L["OPT_TOASTS_TIP"], x2, y - 18)

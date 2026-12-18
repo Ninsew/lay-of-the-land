@@ -107,6 +107,7 @@ local DB_DEFAULTS = {
     toastSound = false,
     tooltipLine = true,
     swapHints = true,
+    mapBiomes = true,
     debug = false,
     learned = {},      -- area key -> biomes, from confirmed detections (phase 4)
     learnedItems = {}, -- itemID -> biomes, found by tooltip scanning
@@ -167,12 +168,16 @@ function LotL:GetLocationContext()
             end
         end
     end
-    ctx.zone = GetRealZoneText and GetRealZoneText() or (GetZoneText and GetZoneText())
-    ctx.subzone = GetSubZoneText and GetSubZoneText() or nil
+    -- Some names come with a stray space ("Talonbranch Glade ").
+    local function Trim(name)
+        return name and strtrim(name) or nil
+    end
+    ctx.zone = Trim(GetRealZoneText and GetRealZoneText() or (GetZoneText and GetZoneText()))
+    ctx.subzone = Trim(GetSubZoneText and GetSubZoneText())
     if ctx.subzone == "" then ctx.subzone = nil end
     if GetInstanceInfo then
         local name, instanceType, _, _, _, _, _, instanceID = GetInstanceInfo()
-        ctx.instanceName = name
+        ctx.instanceName = Trim(name)
         ctx.instanceType = instanceType
         ctx.instanceID = instanceID
     end

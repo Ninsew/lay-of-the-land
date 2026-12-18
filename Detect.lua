@@ -38,7 +38,7 @@ local function BuildIndexes()
         if row.area and getAreaInfo then
             local ok, localName = pcall(getAreaInfo, row.area)
             if ok and type(localName) == "string" and localName ~= "" then
-                AddTo(byLocalName, localName, row)
+                AddTo(byLocalName, strtrim(localName), row)
             end
         end
     end
@@ -64,6 +64,34 @@ end
 local INSTANCE_KINDS = { instance = true, area = true }
 local SUBZONE_KINDS = { subzone = true, area = true }
 local ZONE_KINDS = { zone = true, area = true }
+
+-- Zone-level row for a uiMapID: the map itself, then its parents.
+local function RowForMap(id)
+    local guard = 0
+    while id and id ~= 0 and guard < 6 do
+        guard = guard + 1
+        local row = byMap[id]
+        if row then return row end
+        local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)
+        local zoneType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3
+        if not info or (info.mapType and info.mapType < zoneType) then return nil end
+        id = info.parentMapID
+    end
+end
+
+-- Row for a place on the world map: a named area inside the zone that has
+-- biomes of its own (Gadgetzan), otherwise the zone.
+local function LookupMap(mapID, areaName)
+    BuildIndexes()
+    if areaName then
+        areaName = strtrim(areaName)
+        local ctx = { mapID = mapID }
+        local row = FirstOfKind(byLocalName[areaName], SUBZONE_KINDS, ctx)
+            or (IS_ENGLISH and FirstOfKind(byName[areaName:lower()], SUBZONE_KINDS, ctx))
+        if row then return row end
+    end
+    return RowForMap(mapID)
+end
 
 local function Lookup(ctx)
     -- 1. Instances never inherit their zone's biomes.
@@ -92,16 +120,8 @@ local function Lookup(ctx)
     end
 
     -- 3. uiMapID, then parent maps down to zone level.
-    local id, guard = ctx.mapID, 0
-    while id and id ~= 0 and guard < 6 do
-        guard = guard + 1
-        local row = byMap[id]
-        if row then return row, "map" end
-        local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)
-        local zoneType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3
-        if not info or (info.mapType and info.mapType < zoneType) then break end
-        id = info.parentMapID
-    end
+    local mapRow = RowForMap(ctx.mapID)
+    if mapRow then return mapRow, "map" end
 
     -- 4. Zones new in Forever: area ID (any locale), then English zone name.
     for _, name in ipairs({ ctx.zone, ctx.mapName }) do
@@ -271,7 +291,10 @@ function LotL:ScanIDs()
     self:Print("Saved. /reload to write it to disk.")
 end
 
-ns.Detect = { Lookup = Lookup, Evaluate = Evaluate }
+ns.Detect = {
+    Lookup = Lookup, Evaluate = Evaluate,
+    LookupMap = LookupMap, SortedBiomes = SortedBiomes,
+}
 
 LotL.callbacks:Register("READY", "Detect", function()
     for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }) do

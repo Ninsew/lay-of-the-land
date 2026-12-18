@@ -18,5 +18,6 @@ Gear.lua
 UI\Pill.lua
 UI\Swap.lua
 UI\Toast.lua
+UI\Map.lua
 UI\Tooltip.lua
 UI\Options.lua
