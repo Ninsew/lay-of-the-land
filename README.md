@@ -23,6 +23,14 @@ and marked unverified until confirmed in game.
 The repository root is the addon folder. See `DECISIONS.md` for the
 architecture and `tools/LotLProbe` for the phase 1 probe.
 
+## Releasing
+
+Push a version tag (`git tag v1.0.0 && git push origin v1.0.0`). The GitHub
+Action in `.github/workflows/release.yml` runs the BigWigs packager, which
+builds the zip, uploads it to CurseForge (project 1883830, needs the
+`CF_API_KEY` repository secret) and creates a GitHub release.
+`CHANGELOG.md` is used as the release notes.
+
 ## License
 
 MIT

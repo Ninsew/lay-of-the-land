@@ -1,8 +1,11 @@
 package-as: LayOfTheLand
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - tools
+  - assets
   - DECISIONS.md
   - CURSEFORGE.md
-  - CHANGELOG.md
-  - assets

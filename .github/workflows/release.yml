@@ -1,0 +1,31 @@
+# Builds the addon zip and uploads it to CurseForge and GitHub Releases
+# when a version tag is pushed, e.g.  git tag v1.0.0 && git push origin v1.0.0
+#
+# Needs one repository secret: CF_API_KEY
+# (CurseForge > account > API tokens). Without it the CurseForge upload is skipped.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # create the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the packager needs history for the version and changelog
+
+      # v2.7.0 is the first packager release that maps Interface 16xxx to
+      # WoW Forever; the floating v2 tag may still treat it as retail.
+      - uses: BigWigsMods/packager@v2.7.0
+        with:
+          args: -g forever
