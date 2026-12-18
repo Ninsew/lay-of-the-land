@@ -15,7 +15,8 @@ so the working copy loads in game without copying. Files the game does not need
 
 The phase 1 probe lives in `tools/LotLProbe/`. The game only loads top-level
 addon folders, so `Interface/AddOns/LotLProbe` is a directory junction pointing
-at `tools/LotLProbe`. Delete the junction once phase 1 is done.
+at `tools/LotLProbe`. The junction was removed on 2026-12-18 after phase 1;
+recreate it (`mklink /J`) to run the probe again.
 
 ## D-003 Interface version
 `## Interface: 16001, 16002, 16003`. 16001 is what the other WoW Forever addons
