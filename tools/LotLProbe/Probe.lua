@@ -732,6 +732,8 @@ local function TakeSnapshot(reason)
     snap.spellDamage = G1("GetSpellBonusDamage", 2)
     snap.healing = G1("GetSpellBonusHealing")
     snap.manaRegen = G("GetManaRegen")
+    snap.speed = G("GetUnitSpeed", "player") -- current, run, flight, swim
+    snap.mounted = G1("IsMounted")
     local w = db.watch
     if #w.snapshots < MAX_SNAPSHOTS then
         w.snapshots[#w.snapshots + 1] = snap

@@ -27,3 +27,28 @@ so future client patches do not mark the addon out of date.
 **PENDING** the phase 1 probe results. See plan section 3.3:
 A native API > B tooltip state > C hidden aura > D area table.
 Expected outcome: B + D.
+
+### Probe run 1: Burning Steppes / Dreadmaul Rock (2026-12-18)
+Client 1.60.1 build 71542, interface 16001. Equipped: The Desert Rose (274648).
+
+- **A. Native API: none.** No global, `C_*` or `Enum` name contains biome,
+  habitat or landscape. "Environment" and "terrain" hits are unrelated
+  (environmental damage, graphics options, garrison missions, and
+  `GetCurrentEnvironment`, which returns the Lua environment). API docs load
+  but have 0 matches.
+- **B. Tooltip:** the biome line is
+  `Equip: Increases mount speed by 7% in Desert areas.` in standard green
+  (0, 1, 0), **outside** the desert. Either the color never changes or it
+  only changes inside. Needs a run inside a desert to decide. Bag, equipped
+  and hyperlink tooltips are identical; `C_TooltipInfo` works and gives line
+  types (equip line = type 45). The phrase "in <Biome> areas" is a clean
+  pattern for parsing biome names from tooltips; bare word matching gives
+  false positives (Hearthstone "Stormwind City", "Volcanic Leggings").
+- **C. Auras:** no biome aura outside the biome (`C_UnitAuras` works).
+  Needs a run inside the biome.
+- **D. Area data:** `C_MapExplorationInfo.GetExploredAreaIDsAtPosition`
+  returns area IDs (249 = Dreadmaul Rock) and `C_Map.GetAreaInfo` names them.
+  Usable for subzone keys, but only for explored areas.
+- **Stats:** `GetUnitSpeed` run speed is measurable (7.14 on foot). Mounted
+  run speed in vs. out of a desert is a direct check of whether The Desert
+  Rose is active.
