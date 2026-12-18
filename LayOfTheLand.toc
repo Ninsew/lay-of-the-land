@@ -3,6 +3,8 @@
 ## Notes: See which biome you're in and which of your trinkets are actually working right now.
 ## Author: Ninsew
 ## Version: @project-version@
+## X-Curse-Project-ID: 1883830
+## X-Website: https://github.com/Ninsew/lay-of-the-land
 ## SavedVariables: LayOfTheLandDB
 ## SavedVariablesPerCharacter: LayOfTheLandCharDB
 
