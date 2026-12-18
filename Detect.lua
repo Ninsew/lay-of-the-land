@@ -4,7 +4,8 @@
 -- the biome (see DECISIONS.md D-004), so the biome comes from our area table.
 --
 -- Public:
---   LotL:GetCurrentBiomes() -> { biomes = {...}, source, confidence,
+--   LotL:GetCurrentBiomes() -> { biomes = {...}, source,
+--                                confidence ("known" | "unknown"),
 --                                key, matchedBy, ctx }
 --   callback "BIOME_CHANGED" (new, old)
 local _, ns = ...
@@ -18,7 +19,7 @@ local IS_ENGLISH = (GetLocale() == "enUS" or GetLocale() == "enGB")
 
 local byMap, byInstance = {}, {}
 local byName = {}          -- lower-case English name -> rows
-local subzoneByLocal = {}  -- localized subzone name (from area IDs) -> rows
+local byLocalName = {}     -- localized name (from area IDs, any locale) -> rows
 
 local function AddTo(index, key, row)
     index[key] = index[key] or {}
@@ -37,7 +38,7 @@ local function BuildIndexes()
         if row.area and getAreaInfo then
             local ok, localName = pcall(getAreaInfo, row.area)
             if ok and type(localName) == "string" and localName ~= "" then
-                AddTo(subzoneByLocal, localName, row)
+                AddTo(byLocalName, localName, row)
             end
         end
     end
@@ -69,6 +70,10 @@ local function Lookup(ctx)
     if ctx.instanceType and ctx.instanceType ~= "none" then
         local row = ctx.instanceID and byInstance[ctx.instanceID]
         if row then return row, "instance" end
+        if ctx.instanceName then
+            row = FirstOfKind(byLocalName[ctx.instanceName], INSTANCE_KINDS, ctx)
+            if row then return row, "instance area" end
+        end
         if IS_ENGLISH and ctx.instanceName then
             row = FirstOfKind(byName[ctx.instanceName:lower()], INSTANCE_KINDS, ctx)
             if row then return row, "instance name" end
@@ -78,7 +83,7 @@ local function Lookup(ctx)
 
     -- 2. Subzone overrides (Gadgetzan, Booty Bay...).
     if ctx.subzone then
-        local row = FirstOfKind(subzoneByLocal[ctx.subzone], SUBZONE_KINDS, ctx)
+        local row = FirstOfKind(byLocalName[ctx.subzone], SUBZONE_KINDS, ctx)
         if row then return row, "subzone" end
         if IS_ENGLISH then
             row = FirstOfKind(byName[ctx.subzone:lower()], SUBZONE_KINDS, ctx)
@@ -98,7 +103,13 @@ local function Lookup(ctx)
         id = info.parentMapID
     end
 
-    -- 4. Zones new in Forever: English zone name.
+    -- 4. Zones new in Forever: area ID (any locale), then English zone name.
+    for _, name in ipairs({ ctx.zone, ctx.mapName }) do
+        if name then
+            local row = FirstOfKind(byLocalName[name], ZONE_KINDS, ctx)
+            if row then return row, "zone area" end
+        end
+    end
     if IS_ENGLISH then
         for _, name in ipairs({ ctx.zone, ctx.mapName }) do
             if name then
@@ -132,7 +143,7 @@ local function Evaluate()
         result = {
             biomes = SortedBiomes(row.biomes),
             source = "table",
-            confidence = "confirmed",
+            confidence = "known",
             key = row.name,
             matchedBy = matchedBy,
             ctx = ctx,
@@ -200,6 +211,64 @@ function LotL:GetReportString()
         "by=" .. tostring(r.matchedBy),
         "loc=" .. GetLocale(),
     }, "|")
+end
+
+---------------------------------------------------------------------------
+-- /lotl ids: find uiMapIDs and area IDs for rows that only have a name.
+-- English client only (it compares English names). Prints a summary and
+-- stores the full result in LayOfTheLandDB.idScan.
+---------------------------------------------------------------------------
+
+function LotL:ScanIDs()
+    if not IS_ENGLISH then
+        self:Print("/lotl ids needs an English client.")
+        return
+    end
+    local wanted = {}
+    for _, row in ipairs(ns.Areas.rows) do
+        if (row.kind == "zone" and not row.map) or (row.kind == "area" and not row.area) then
+            wanted[row.name:lower()] = row.name
+        end
+    end
+    local found = {}
+    local function Note(name, kind, id, extra)
+        local key = wanted[name:lower()]
+        if not key then return end
+        found[key] = found[key] or {}
+        table.insert(found[key], kind .. id .. (extra or ""))
+    end
+    if C_Map and C_Map.GetMapInfo then
+        for id = 1, 5000 do
+            local info = C_Map.GetMapInfo(id)
+            if info and info.name then
+                Note(info.name, "m", id, "(t" .. tostring(info.mapType) .. ",p" .. tostring(info.parentMapID) .. ")")
+            end
+        end
+    end
+    if C_Map and C_Map.GetAreaInfo then
+        for id = 1, 40000 do
+            local ok, name = pcall(C_Map.GetAreaInfo, id)
+            if ok and type(name) == "string" and name ~= "" then
+                Note(name, "a", id)
+            end
+        end
+    end
+    local parts, missing = { "LOTLIDS", "v=" .. tostring(self.version) }, {}
+    local names = {}
+    for _, name in pairs(wanted) do names[#names + 1] = name end
+    table.sort(names)
+    for _, name in ipairs(names) do
+        if found[name] then
+            parts[#parts + 1] = name .. "=" .. table.concat(found[name], ",")
+        else
+            missing[#missing + 1] = name
+        end
+    end
+    if #missing > 0 then parts[#parts + 1] = "missing=" .. table.concat(missing, ",") end
+    local line = table.concat(parts, "|")
+    self.db.idScan = line
+    self:Print(line)
+    self:Print("Saved. /reload to write it to disk.")
 end
 
 ns.Detect = { Lookup = Lookup, Evaluate = Evaluate }

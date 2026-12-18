@@ -3,9 +3,22 @@
 A WoW Forever addon that shows which biome you are standing in, and whether
 your biome gear (trinkets, seals, rings, cloaks) is active right now.
 
-**Status:** feature-complete for v1.0 (indicator, banner, tooltip line, settings); in testing.
+Get it on [CurseForge](https://www.curseforge.com/projects/1883830)
+or from [GitHub Releases](https://github.com/Ninsew/lay-of-the-land/releases).
+
+![Minimap indicator](assets/screenshots/1-minimap-indicator.png)
+
+The indicator under the minimap: your biomes in color, and one icon per
+equipped biome item (green border = active here).
+
+![Zone banner](assets/screenshots/2-zone-banner.png)
+
+Entering a zone shows its biomes under the zone name.
+
+![Settings](assets/screenshots/3-settings.png)
 
 Biome data comes from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1).
+Wrong biome somewhere? Type `/lotl report` and paste the line in an issue.
 
 ## Commands
 

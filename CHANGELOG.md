@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Places with a known area ID now match in every client language.
+- `/lotl ids` (developer): finds map and area IDs for places that are only known by name.
+- README shows screenshots.
+
 ## 1.0.1 (2026-12-18)
 - Removed the ~ marker in front of biome names: the biome data is treated as correct. Report a wrong place with `/lotl report`.
 

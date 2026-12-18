@@ -1,21 +1,17 @@
 -- Lay of the Land: biome item seed list.
--- Source: public guides. Every row is UNVERIFIED until checked in game.
+-- Source: public guides.
 -- The item tooltip always wins over this table; it is only a fallback for
 -- items the tooltip scanner has not learned yet.
 --
--- byID:   itemID -> { name, biomes, effect, verified }
+-- byID:   itemID -> { name, biomes, effect }
 -- byName: English item name -> same, for items whose ID is not known yet.
 local _, ns = ...
-
-local function Row(name, biomes, effect)
-    return { name = name, biomes = biomes, effect = effect, verified = false }
-end
 
 local byID = {}
 local byName = {}
 
 local function Add(ids, name, biomes, effect)
-    local row = Row(name, biomes, effect)
+    local row = { name = name, biomes = biomes, effect = effect }
     if ids then
         for _, id in ipairs(ids) do
             byID[id] = row
@@ -26,7 +22,7 @@ local function Add(ids, name, biomes, effect)
 end
 
 -- forest
-Add(nil,              "Rune of the Guard Captain",            { "forest" }, "AP 14 -> 42")
+Add({ 19120 },        "Rune of the Guard Captain",            { "forest" }, "AP 14 -> 42")
 Add(nil,              "Cleansed Vilebranch Medallion",        { "forest" }, "AP 14 -> 42")
 Add(nil,              "Jewel of the Guard Captain",           { "forest" }, "Spell power 8 -> 24")
 Add(nil,              "Cleansed Vilebranch Icon",             { "forest" }, "Spell power 8 -> 24")

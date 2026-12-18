@@ -105,3 +105,14 @@ Bleed, Disease, and Poison effects. (5 Min Cooldown)`.
 The owner decided to drop the "likely" state and the `~` marker: every table
 row counts as confirmed. Wrong rows are fixed from player reports
 (`/lotl report`). The Tanaris speed check is no longer a blocker.
+
+## D-006 Find IDs for Forever-only places in game (2026-12-18)
+Wowhead's zone lists are rendered by JavaScript, so uiMapIDs and area IDs for
+Forever-only places (Riverglades, Mount Hyjal, Shen'dralas, Zephras Isle...)
+could not be read from the web. `/lotl ids` scans C_Map.GetMapInfo (1-5000)
+and C_Map.GetAreaInfo (1-40000) on an English client and saves a LOTLIDS line
+to LayOfTheLandDB.idScan. Rows with an area ID now match by the localized
+area name in every locale (zone, subzone and instance names).
+Seed items: Rune of the Guard Captain is 19120 (Wowhead Forever). The other
+name-only items stay name-only until we have their IDs; on English clients the
+tooltip learner covers them anyway.

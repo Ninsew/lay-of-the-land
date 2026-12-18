@@ -235,6 +235,12 @@ commands["report"] = function()
     end
 end
 
+-- Developer: find the uiMapIDs and area IDs of places we only know by
+-- English name. Run once on an English client; results go to SavedVariables.
+commands["ids"] = function()
+    if LotL.ScanIDs then LotL:ScanIDs() end
+end
+
 commands["debug"] = function()
     LotL.db.debug = not LotL.db.debug
     LotL:Print(LotL.db.debug and L["DEBUG_ON"] or L["DEBUG_OFF"])
