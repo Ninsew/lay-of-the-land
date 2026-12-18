@@ -116,3 +116,35 @@ area name in every locale (zone, subzone and instance names).
 Seed items: Rune of the Guard Captain is 19120 (Wowhead Forever). The other
 name-only items stay name-only until we have their IDs; on English clients the
 tooltip learner covers them anyway.
+
+## D-007 Reopened: does the game show an active biome bonus? (2026-12-18)
+D-004 says tooltips and auras do not change, but no probe run ever had an
+*equip* biome item inside its own biome (The Desert Rose was only tested
+outside deserts, Luffa is a *use* effect). Players on Reddit report a visible
++AP buff from Rune of the Guard Captain, and one suggested reading stats.
+`/lotl check` (Check.lua, a local test script, not in the repository) records buffs, stats, run speed and tooltip lines to
+settle it. Expected for The Desert Rose while mounted in a desert: run speed
+about 11.98 with it, 11.20 without. Until there is a result, the area table
+stays the source of truth.
+
+Also open: whether Stormwind City counts as City (the table says Forest +
+City, one player says no). Needs a City item, e.g. Black Horn Necklace.
+
+Set bonuses: assumes the standard tooltip wording, "(4) Set: ..." for a bonus
+that needs more pieces and "Set: ..." once it is on. Not yet seen in game for
+the Krol'dok set.
+
+**Result, outside the desert (2026-12-18, Felwood, mounted):** taking The
+Desert Rose off and on changed no buff and no stat (run speed 11.41 both
+times); the tooltip line stays (0, 1, 0). The owner remembers a buff reading
+"Mounted speed increased by 7%" in Tanaris, which is missing in Felwood. Next:
+the same run in a desert, to get the buff's spell ID.
+
+**When live confirmation ships**, update the "Limitations" section in README.md
+and "How accurate is it?" in CURSEFORGE.md (and the live CurseForge page).
+
+## D-008 World map line and OpenMap (2026-12-18)
+UI/Map.lua draws its own text under the map's area label and changes nothing
+on the map frame. With OpenMap the zone under the cursor comes from its public
+API (`OpenMapAPI.CursorPosition`, `MapAt`); no OpenMap code or data is copied.
+Its controller view is not supported.

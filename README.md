@@ -20,6 +20,17 @@ Entering a zone shows its biomes under the zone name.
 Biome data comes from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1).
 Wrong biome somewhere? Type `/lotl report` and paste the line in an issue.
 
+## Limitations
+
+- The game gives addons no way to read the biome. The addon shows what
+  Wowhead's list says, so a mistake there is a mistake here.
+- Biomes are set per zone. Only some towns and places (Gadgetzan, Booty Bay,
+  Everlook...) have their own in that list. Everywhere else you see the zone's
+  biomes, even if the spot you stand on looks different.
+- "Active" means the item's biome matches the list. The addon does not yet
+  check that the bonus is really on.
+- New biome items are learned from tooltips on English clients only.
+
 ## Commands
 
 - `/lotl` - settings
