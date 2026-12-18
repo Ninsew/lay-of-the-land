@@ -15,3 +15,5 @@ Detect.lua
 Gear.lua
 UI\Pill.lua
 UI\Toast.lua
+UI\Tooltip.lua
+UI\Options.lua
