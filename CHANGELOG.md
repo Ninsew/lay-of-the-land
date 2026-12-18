@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1
+- Removed the ~ marker in front of biome names: the biome data is treated as correct. Report a wrong place with `/lotl report`.
+
 ## 1.0.0 (2026-12-18)
 First release.
 

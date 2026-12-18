@@ -23,8 +23,8 @@ In WoW: Forever many trinkets, seals, rings and cloaks get a stronger effect in 
 
 ## FAQ
 
-**Why is there a ~ before the biome name?**
-The game has no way for addons to read the biome. The biome comes from a zone table based on Wowhead's datamined list. The ~ means that place has not been confirmed in game yet.
+**Where does the biome data come from?**
+The game has no way for addons to read the biome, so Lay of the Land uses a zone table based on Wowhead's datamined list for WoW: Forever.
 
 **My zone shows the wrong biome.**
 Type `/lotl report` and paste the line in an issue on GitHub. That is all we need to fix it.

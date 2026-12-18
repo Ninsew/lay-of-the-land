@@ -1,5 +1,5 @@
 -- Lay of the Land: the pill under the minimap.
---   [~] Forest · Haunted  [gear dots]
+--   Forest · Haunted  [gear dots]
 -- Shift+drag to move (unless locked). Right-click: settings.
 local _, ns = ...
 local LotL = ns.LotL
@@ -96,16 +96,6 @@ local function Refresh()
     local x = PAD_X
     local height = 14
 
-    -- "~" when the biome only comes from unverified map data
-    if result.confidence == "likely" then
-        pill.tilde:Show()
-        pill.tilde:ClearAllPoints()
-        pill.tilde:SetPoint("LEFT", pill, "LEFT", x, 0)
-        x = x + pill.tilde:GetStringWidth() + 3
-    else
-        pill.tilde:Hide()
-    end
-
     local count = 0
     if #result.biomes == 0 then
         local chip = GetChip(1)
@@ -196,9 +186,6 @@ local function ShowTooltip(self)
     end
     GameTooltip:AddLine(L[SOURCE_TEXT[result.source] or "SOURCE_NONE"]
         .. (result.key and (" (" .. result.key .. ")") or ""), 0.7, 0.7, 0.7)
-    if result.confidence == "likely" then
-        GameTooltip:AddLine(L["TOOLTIP_LIKELY"], 0.7, 0.7, 0.7, true)
-    end
 
     local items = LotL:GetBiomeItems()
     if #items > 0 then
@@ -244,9 +231,6 @@ local function Create()
         pill:SetBackdropColor(0, 0, 0, 0.7)
         pill:SetBackdropBorderColor(0.6, 0.6, 0.6, 0.9)
     end
-
-    pill.tilde = pill:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    pill.tilde:SetText("~")
 
     pill:SetScript("OnDragStart", function(self)
         if not LotL.db.pill.locked and IsShiftKeyDown() then

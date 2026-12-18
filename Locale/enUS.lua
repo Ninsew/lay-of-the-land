@@ -49,7 +49,6 @@ L["WHERE_BIOMES_FMT"] = "Biomes: %s | from: %s (%s, %s)"
 -- Pill tooltip
 L["SOURCE_TABLE"] = "From map data"
 L["SOURCE_NONE"] = "No biome data for this place"
-L["TOOLTIP_LIKELY"] = "~ means the biome comes from map data that has not been confirmed in game yet."
 L["ITEM_ACTIVE_FMT"] = "%s - active"
 L["ITEM_NEEDS_FMT"] = "%s - needs %s"
 L["ITEM_UNKNOWN_FMT"] = "%s - needs %s (biome here unknown)"
@@ -85,7 +84,7 @@ L["OPT_PREVIEW_BANNER"] = "Preview banner"
 L["OPT_HEADER_TOOLTIP"] = "Item tooltips"
 L["OPT_TOOLTIP_LINE"] = "Add biome status line"
 L["OPT_TOOLTIP_LINE_TIP"] = "Adds \"Active here\" or \"Inactive here, needs ...\" to biome items."
-L["OPT_FOOTER"] = "Biome data: Wowhead (WoW: Forever 1.60.1), not yet confirmed in game. Wrong biome? Type /lotl report."
+L["OPT_FOOTER"] = "Biome data: Wowhead (WoW: Forever 1.60.1). Wrong biome? Type /lotl report."
 
 -- Toast
 L["TOAST_NOW_ACTIVE_FMT"] = "%s is now active"

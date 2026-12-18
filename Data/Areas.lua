@@ -2,8 +2,8 @@
 --
 -- Source: Wowhead "Biomes Overview Guide" for WoW: Forever, patch 1.60.1,
 -- updated 2026-12-03. Wowhead datamined a biome flag from the game's database
--- files and checked what they could in game. Every row stays verified = false
--- until we confirm it ourselves; learned and verified data overrides it.
+-- files and checked what they could in game. We treat it as correct
+-- (DECISIONS.md D-005); fix rows from player reports (/lotl report).
 --
 -- Row kinds:
 --   zone     outdoor zone, keyed by uiMapID (map). Zones new in Forever have
@@ -159,10 +159,6 @@ Area("Krol'dok Stronghold",       F, MT, C)
 Area("The Shaper's Terrace",      F, M)
 Area("Valanaar",                  F, C)
 Area("Zephras Isle",              F, MT)
-
-for _, row in ipairs(rows) do
-    row.verified = false
-end
 
 ns.Areas = {
     source = "Wowhead Biomes Overview Guide, WoW: Forever patch 1.60.1 (2026-12-03)",

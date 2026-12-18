@@ -100,3 +100,8 @@ Bleed, Disease, and Poison effects. (5 Min Cooldown)`.
   the strategy is **D (area table) for the biome**, plus tooltip **parsing**
   (the "in <Biome> areas" phrase) to learn which biome each item needs, and
   stat checks (speed, AP) as an optional live confirmation.
+
+## D-005 Treat the area table as correct (2026-12-18)
+The owner decided to drop the "likely" state and the `~` marker: every table
+row counts as confirmed. Wrong rows are fixed from player reports
+(`/lotl report`). The Tanaris speed check is no longer a blocker.

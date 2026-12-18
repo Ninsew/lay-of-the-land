@@ -132,7 +132,7 @@ local function Evaluate()
         result = {
             biomes = SortedBiomes(row.biomes),
             source = "table",
-            confidence = row.verified and "confirmed" or "likely",
+            confidence = "confirmed",
             key = row.name,
             matchedBy = matchedBy,
             ctx = ctx,

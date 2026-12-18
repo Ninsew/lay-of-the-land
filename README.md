@@ -5,8 +5,7 @@ your biome gear (trinkets, seals, rings, cloaks) is active right now.
 
 **Status:** feature-complete for v1.0 (indicator, banner, tooltip line, settings); in testing.
 
-Biome data is seeded from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1)
-and marked unverified until confirmed in game.
+Biome data comes from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1).
 
 ## Commands
 
