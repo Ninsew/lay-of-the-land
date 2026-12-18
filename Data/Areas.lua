@@ -6,16 +6,16 @@
 -- (DECISIONS.md D-005); fix rows from player reports (/lotl report).
 --
 -- Row kinds:
---   zone     outdoor zone, keyed by uiMapID (map). Zones new in Forever have
---            no known uiMapID yet and match by English name only.
+--   zone     outdoor zone, keyed by uiMapID (map).
 --   subzone  part of a zone with its own biomes (Gadgetzan, Booty Bay...).
 --            Replaces the zone's biomes. Keyed by area ID where known (works
 --            in every locale), otherwise by English subzone name.
 --   instance dungeon, raid or battleground, keyed by instanceID
 --            (8th return of GetInstanceInfo). Dungeons never inherit the
 --            biomes of the zone they sit in.
---   area     other named place (Forever additions); matched by English name
---            against the instance, subzone or zone name.
+--   area     other named place (Forever additions); matched by area ID
+--            (localized name) or English name against the instance,
+--            subzone or zone name.
 --
 -- Fields: name (English), biomes, and optionally map, area, instance,
 -- parentMap (subzone only matches inside this uiMapID), parentName.
@@ -144,7 +144,7 @@ Instance(529, "Arathi Basin",              F, MT)
 Instance(489, "Warsong Gulch",             F, C)
 
 ---------------------------------------------------------------------------
--- Places new in WoW: Forever (IDs unknown yet; matched by English name)
+-- Places new in WoW: Forever (IDs are filled in below)
 ---------------------------------------------------------------------------
 Area("Ahn'Qiraj",                 D, C)
 Area("Alcaz Prison",              U, C)
@@ -159,6 +159,44 @@ Area("Krol'dok Stronghold",       F, MT, C)
 Area("The Shaper's Terrace",      F, M)
 Area("Valanaar",                  F, C)
 Area("Zephras Isle",              F, MT)
+
+---------------------------------------------------------------------------
+-- IDs for the places above, from /lotl ids on the owner's client
+-- (WoW: Forever 1.60.1, 2026-12-18; see DECISIONS.md D-006).
+-- map = uiMapID, area = area ID (gives the localized name in every locale).
+-- Where a name has several area IDs, the Forever one (16xxx) is used.
+---------------------------------------------------------------------------
+local IDS = {
+    ["Riverglades"]               = { map = 2548, area = 16591 },
+    ["Mount Hyjal"]               = { map = 2482, area = 16004 },
+    ["Shen'dralas"]               = { map = 2652, area = 16651 },
+    ["Zephras Isle"]              = { map = 2521, area = 16593, alsoMap = 2665 },
+    ["Darkspear Islands"]         = { map = 2524, area = 16606 },
+    ["Ahn'Qiraj"]                 = { area = 3428 },
+    ["Alcaz Prison"]              = { area = 16620 },
+    ["Blackmaw Hold"]             = { area = 16554 },
+    ["City of Dalaran"]           = { area = 16544 },
+    ["Dalaran"]                   = { area = 16558 },
+    ["The Drowned City"]          = { area = 16550 },
+    ["Excavation Site: Wetlands"] = { area = 16732 },
+    ["The Hall of Thanes"]        = { area = 16919 },
+    ["Krol'dok Stronghold"]       = { area = 16842 },
+    ["The Shaper's Terrace"]      = { area = 16667 },
+    ["Valanaar"]                  = { area = 16638 },
+}
+
+local extra = {}
+for _, row in ipairs(rows) do
+    local ids = IDS[row.name]
+    if ids then
+        row.map = row.map or ids.map
+        row.area = row.area or ids.area
+        if ids.alsoMap then
+            extra[#extra + 1] = { kind = row.kind, name = row.name, map = ids.alsoMap, biomes = row.biomes }
+        end
+    end
+end
+for _, row in ipairs(extra) do rows[#rows + 1] = row end
 
 ns.Areas = {
     source = "Wowhead Biomes Overview Guide, WoW: Forever patch 1.60.1 (2026-12-03)",
