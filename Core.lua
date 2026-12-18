@@ -198,7 +198,7 @@ end
 
 local function PrintHelp()
     LotL:Print(L["HELP_HEADER"])
-    for _, key in ipairs({ "HELP_OPEN", "HELP_LOCK", "HELP_RESET", "HELP_WHERE", "HELP_REPORT", "HELP_DEBUG" }) do
+    for _, key in ipairs({ "HELP_OPEN", "HELP_LOCK", "HELP_RESET", "HELP_WHERE", "HELP_REPORT", "HELP_TOAST", "HELP_DEBUG" }) do
         DEFAULT_CHAT_FRAME:AddMessage("  " .. L[key])
     end
 end
@@ -238,6 +238,16 @@ end
 commands["debug"] = function()
     LotL.db.debug = not LotL.db.debug
     LotL:Print(LotL.db.debug and L["DEBUG_ON"] or L["DEBUG_OFF"])
+end
+
+commands["toast"] = function(msg)
+    local arg = (msg or ""):lower():match("^%s*%S+%s+(%S+)")
+    if arg == "on" or arg == "off" then
+        LotL.db.toasts = (arg == "on")
+        LotL:Print(LotL.db.toasts and L["TOASTS_ON"] or L["TOASTS_OFF"])
+    elseif LotL.ShowBiomeToast then
+        LotL:ShowBiomeToast(nil, true)
+    end
 end
 
 commands["help"] = PrintHelp

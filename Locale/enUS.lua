@@ -33,11 +33,14 @@ L["HELP_RESET"] = "/lotl reset - reset the indicator position"
 L["HELP_WHERE"] = "/lotl where - print your location details (for bug reports)"
 L["HELP_REPORT"] = "/lotl report - print a one-line report string"
 L["HELP_DEBUG"] = "/lotl debug - toggle debug output"
+L["HELP_TOAST"] = "/lotl toast - show the biome banner now; /lotl toast on | off"
 L["LOCKED"] = "Indicator locked."
 L["UNLOCKED"] = "Indicator unlocked. Shift+drag to move it."
 L["POSITION_RESET"] = "Indicator position reset."
 L["DEBUG_ON"] = "Debug output on."
 L["DEBUG_OFF"] = "Debug output off."
+L["TOASTS_ON"] = "Biome banner on zone change: on."
+L["TOASTS_OFF"] = "Biome banner on zone change: off."
 L["SETTINGS_NOT_READY"] = "Settings are not available yet."
 L["WHERE_FMT"] = "Map %s (%s) | Zone: %s | Subzone: %s | Instance: %s (%s)"
 L["NONE"] = "none"
@@ -53,6 +56,10 @@ L["ITEM_UNKNOWN_FMT"] = "%s - needs %s (biome here unknown)"
 L["HINT_MOVE"] = "Shift+drag to move"
 L["HINT_LOCKED"] = "Locked (/lotl unlock to move)"
 L["HINT_RIGHTCLICK"] = "Right-click: settings"
+
+-- Toast
+L["TOAST_NOW_ACTIVE_FMT"] = "%s is now active"
+L["TOAST_NOW_INACTIVE_FMT"] = "%s is now inactive"
 
 -- Words the game uses for each biome in item tooltips (enUS).
 -- Matched case-insensitively against tooltip lines. Provisional until the

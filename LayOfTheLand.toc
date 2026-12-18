@@ -14,3 +14,4 @@ Data\Areas.lua
 Detect.lua
 Gear.lua
 UI\Pill.lua
+UI\Toast.lua

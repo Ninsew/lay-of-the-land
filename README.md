@@ -15,6 +15,7 @@ and marked unverified until confirmed in game.
 - `/lotl reset` - reset the indicator position
 - `/lotl where` - print your location details (for bug reports)
 - `/lotl report` - print a one-line report string
+- `/lotl toast` - show the biome banner now; `/lotl toast on|off`
 - `/lotl debug` - toggle debug output
 
 ## Development
