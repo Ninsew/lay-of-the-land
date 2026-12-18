@@ -24,9 +24,23 @@ installed on the owner's PC declare. **Confirmed in game on 2026-12-18:**
 so future client patches do not mark the addon out of date.
 
 ## D-004 Detection strategy
-**PENDING** the phase 1 probe results. See plan section 3.3:
-A native API > B tooltip state > C hidden aura > D area table.
-Expected outcome: B + D.
+**Decided 2026-12-18: D (area table) is the source of truth for the biome.**
+Tooltip text is parsed only to learn which biome an item needs (the
+"in <Biome> areas" phrase), never to tell whether it is active.
+
+Why: the probe found no biome API (A), no tooltip change (B) and no aura (C)
+for conditional effects, and Wowhead's datamined zone table (biome is a flag in
+the game's database files, not exposed to the API) gives full coverage of
+zones, subzone exceptions, dungeons, raids and battlegrounds. Seed data:
+`Data/Areas.lua`, every row `verified = false`. Lookup order: instanceID ->
+subzone (area ID, then English name, scoped to its zone) -> uiMapID and parents
+-> English zone name (for Forever zones with unknown uiMapIDs) -> unknown.
+
+Still open: the Tanaris speed check (mounted run speed 11.20 -> about 11.98)
+to confirm The Desert Rose really turns on where the table says Desert.
+Stat checks may later upgrade a row from "likely" to "confirmed".
+
+See plan section 3.3: A native API > B tooltip state > C hidden aura > D area table.
 
 ### Probe run 1: Burning Steppes / Dreadmaul Rock (2026-12-18)
 Client 1.60.1 build 71542, interface 16001. Equipped: The Desert Rose (274648).
