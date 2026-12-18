@@ -70,6 +70,7 @@ Add({ 18469 },        "Royal Seal of Eldre'Thalas (Priest)",  { "underground" },
 
 -- city
 Add({ 279863 },       "Black Horn Necklace",                  { "city" }, "Healing and spell power x2")
+Add({ 19287 },        "Darkmoon Card: Heroism",               { "city" }, "Heal procs twice as often")
 
 -- volcanic
 Add({ 249470 },       "Molten Heart of the Mountain",         { "volcanic" }, "Use: AP x2")
