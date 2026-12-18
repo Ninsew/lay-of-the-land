@@ -59,6 +59,7 @@ L["HINT_RIGHTCLICK"] = "Right-click: settings"
 -- Item tooltip line (prefixed with the addon name)
 L["TOOLTIP_ACTIVE_FMT"] = "Active here (%s)"
 L["TOOLTIP_INACTIVE_FMT"] = "Inactive here, needs %s"
+L["TOOLTIP_SET_FMT"] = "Set bonus (%s) needs %d pieces"
 L["TOOLTIP_UNKNOWN_FMT"] = "Needs %s (biome here unknown)"
 
 -- Settings panel

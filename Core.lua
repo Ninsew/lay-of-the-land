@@ -135,6 +135,11 @@ LotL:RegisterEvent("ADDON_LOADED", function(_, name)
     LayOfTheLandCharDB = LayOfTheLandCharDB or {}
     ApplyDefaults(LayOfTheLandDB, DB_DEFAULTS)
     ApplyDefaults(LayOfTheLandCharDB, CHAR_DEFAULTS)
+    -- 2: set bonuses are told apart from the item's own effects.
+    if LayOfTheLandDB.learnedVersion ~= 2 then
+        LayOfTheLandDB.learnedItems = {}
+        LayOfTheLandDB.learnedVersion = 2
+    end
     LotL.db = LayOfTheLandDB
     LotL.charDB = LayOfTheLandCharDB
     LotL.callbacks:Fire("DB_READY")

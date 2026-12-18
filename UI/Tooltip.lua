@@ -11,24 +11,6 @@ local function ItemIDFromLink(link)
     return link and tonumber(link:match("item:(%d+)"))
 end
 
--- Biomes named in the tooltip's own text (enUS), or nil.
-local function ParseTexts(texts)
-    if not IS_ENGLISH then return nil end
-    local merged, seen = {}, {}
-    for _, text in ipairs(texts) do
-        local found = ns.ParseBiomeLine(text)
-        if found then
-            for _, id in ipairs(found) do
-                if not seen[id] then
-                    seen[id] = true
-                    merged[#merged + 1] = id
-                end
-            end
-        end
-    end
-    return #merged > 0 and merged or nil
-end
-
 local function NeedsText(biomes)
     local names = {}
     for i, id in ipairs(biomes) do
@@ -39,19 +21,25 @@ end
 
 local function AddLine(tooltip, itemID, link, texts)
     if not (LotL.db and LotL.db.tooltipLine) then return end
-    local biomes = ParseTexts(texts) or LotL:GetItemBiomes(itemID, link)
+    local scan = ns.ScanBiomeLines(texts)
+    local biomes = scan and scan.biomes or LotL:GetItemBiomes(itemID, link)
     if not biomes then return end
 
     -- Remember what the tooltip told us, so the pill knows it too.
     if itemID and IS_ENGLISH and not LotL.db.learnedItems[itemID] then
-        local parsed = ParseTexts(texts)
-        if parsed then
-            LotL.db.learnedItems[itemID] = { biomes = parsed, name = link and link:match("%[(.-)%]") }
+        if scan then
+            LotL.db.learnedItems[itemID] = { biomes = scan.biomes, set = scan.set, name = link and link:match("%[(.-)%]") }
         end
     end
 
-    local state = LotL:GetItemState(biomes)
     local prefix = L["ADDON_NAME"] .. ": "
+    if scan and scan.need then
+        tooltip:AddLine(prefix .. L["TOOLTIP_SET_FMT"]:format(NeedsText(biomes), scan.need), 0.6, 0.6, 0.6)
+        tooltip:Show()
+        return
+    end
+
+    local state = LotL:GetItemState(biomes)
     if state == "active" then
         local here = {}
         local current = LotL:GetCurrentBiomes()

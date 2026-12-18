@@ -72,25 +72,55 @@ local function LinesFrom(getter, ...)
     return nil
 end
 
--- Biomes named anywhere in a tooltip. Returns biomes, or false if the tooltip
--- was readable but names none, or nil if it could not be read.
-local function BiomesFromLines(lines)
+-- Biomes named anywhere in a tooltip. Returns false if the tooltip was readable
+-- but names none, nil if it could not be read, otherwise:
+--   { biomes }                             the item's own effect
+--   { biomes, set = true, setName, need }  only a set bonus names a biome;
+--                                          need = pieces the bonus asks for,
+--                                          nil when the bonus is on.
+-- The game writes "(4) Set: ..." for a bonus that needs more pieces, and
+-- "Set: ..." once enough are worn.
+local function ScanLines(lines)
     if not IS_ENGLISH then return nil end
     if not lines or #lines == 0 then return nil end
-    local merged, seen = {}, {}
+    local own, on, off = {}, {}, {}
+    local need, setName
+    local function Merge(list, found)
+        for _, id in ipairs(found) do
+            if not list[id] then
+                list[id] = true
+                list[#list + 1] = id
+            end
+        end
+    end
     for _, text in ipairs(lines) do
-        local found = ParseLine(text)
-        if found then
-            for _, id in ipairs(found) do
-                if not seen[id] then
-                    seen[id] = true
-                    merged[#merged + 1] = id
+        if type(text) == "string" then
+            setName = setName or text:match("^(.+) %(%d+/%d+%)$")
+            local found = ParseLine(text)
+            if found then
+                local pieces = tonumber(text:match("^%((%d+)%) Set:"))
+                if pieces then
+                    need = math.min(need or pieces, pieces)
+                    Merge(off, found)
+                elseif text:find("^Set:") then
+                    Merge(on, found)
+                else
+                    Merge(own, found)
                 end
             end
         end
     end
-    return #merged > 0 and merged or false
+    local function List(list)
+        local out = {}
+        for i, id in ipairs(list) do out[i] = id end
+        return out
+    end
+    if #own > 0 then return { biomes = List(own) } end
+    if #on > 0 then return { biomes = List(on), set = true, setName = setName } end
+    if #off > 0 then return { biomes = List(off), set = true, setName = setName, need = need } end
+    return false
 end
+ns.ScanBiomeLines = ScanLines
 
 -- Learn an item's biomes once from its tooltip. getter/args read the tooltip
 -- (e.g. C_TooltipInfo.GetBagItem, bag, slot). Returns false if the tooltip
@@ -99,9 +129,9 @@ function LotL:LearnItem(itemID, link, getter, ...)
     local db = self.db
     if not itemID or not db or db.learnedItems[itemID] ~= nil then return true end
     if not IS_ENGLISH then return true end
-    local found = BiomesFromLines(LinesFrom(getter, ...))
+    local found = ScanLines(LinesFrom(getter, ...))
     if found then
-        db.learnedItems[itemID] = { biomes = found, name = NameFromLink(link) }
+        db.learnedItems[itemID] = { biomes = found.biomes, set = found.set, name = NameFromLink(link) }
     elseif found == false then
         db.learnedItems[itemID] = false -- not a biome item
     else
@@ -118,6 +148,12 @@ function LotL:GetItemBiomes(itemID, link)
     local seed = ns.SeedItems
     local row = (itemID and seed.byID[itemID]) or (link and seed.byName[NameFromLink(link) or ""])
     return row and row.biomes or nil
+end
+
+-- True when only a set bonus, not the item itself, depends on the biome.
+function LotL:IsSetBonusItem(itemID)
+    local learned = self.db and self.db.learnedItems[itemID]
+    return learned and learned.set or false
 end
 
 function LotL:GetItemState(biomes)
@@ -143,6 +179,7 @@ local retryPending = false
 local function Rescan()
     local list = {}
     local unreadable = false
+    local setsSeen = {}
     for _, slot in ipairs(SLOTS) do
         local link = GetInventoryItemLink("player", slot)
         local itemID = ItemIDFromLink(link)
@@ -153,12 +190,27 @@ local function Rescan()
                 unreadable = true
             end
             local biomes = LotL:GetItemBiomes(itemID, link)
+            local name = NameFromLink(link)
+            local isSet = LotL:IsSetBonusItem(itemID)
+            if isSet then
+                -- How many pieces are worn changes, so read it again. List the
+                -- set once, and only while enough pieces are worn.
+                local scan = ScanLines(LinesFrom(getter, "player", slot))
+                local key = scan and (scan.setName or itemID)
+                if scan and not scan.need and not setsSeen[key] then
+                    setsSeen[key] = true
+                    biomes, name = scan.biomes, scan.setName or name
+                else
+                    biomes = nil
+                end
+            end
             if biomes then
                 list[#list + 1] = {
                     slot = slot,
                     itemID = itemID,
                     link = link,
-                    name = NameFromLink(link),
+                    name = name,
+                    set = isSet,
                     icon = GetInventoryItemTexture("player", slot),
                     biomes = biomes,
                 }

@@ -3,6 +3,7 @@
 ## Unreleased
 - Swap hints: when a biome item in your bags is active here and the biome item you wear in that slot is not, an amber button appears next to the indicator. Click it to swap (out of combat only, never automatic). The zone banner mentions it too. Turn it off in the settings.
 - Biome items in your bags are learned from their tooltips too.
+- Set bonuses that depend on the biome only count while enough pieces are worn, and show as one icon per set. Their tooltip says how many pieces the bonus needs.
 
 ## 1.1.0 (2026-12-18)
 - Riverglades, Mount Hyjal, Shen'dralas, Zephras Isle and every other Forever place now match by map and area ID, so they work in every client language.

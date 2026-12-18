@@ -83,11 +83,11 @@ function LotL:GetSwapHints()
             local slots = itemID and not wornIDs[itemID] and EQUIP_SLOTS[EquipLoc(itemID) or ""]
             if slots then
                 self:LearnItem(itemID, link, getter, bag, slot)
-                local biomes = self:GetItemBiomes(itemID, link)
+                local biomes = not self:IsSetBonusItem(itemID) and self:GetItemBiomes(itemID, link)
                 if biomes and self:GetItemState(biomes) == "active" and not OnCooldown(bag, slot) then
                     for _, invSlot in ipairs(slots) do
                         local w = worn[invSlot]
-                        if w and not taken[invSlot] and self:GetItemState(w.biomes) == "inactive" then
+                        if w and not w.set and not taken[invSlot] and self:GetItemState(w.biomes) == "inactive" then
                             taken[invSlot] = true
                             wornIDs[itemID] = true -- unique items: suggest once
                             hints[#hints + 1] = {
