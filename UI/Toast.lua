@@ -107,10 +107,18 @@ function LotL:ShowBiomeToast(detail, force)
         toast:SetAlpha(0)
     end
     pendingDetail = detail
+    -- Swap hints are worked out fresh each time, so they never stack.
+    local text = detail
+    local inCombat = InCombatLockdown and InCombatLockdown()
+    local swaps = (self.GetSwapHints and not inCombat) and self:GetSwapHints() or {}
+    for _, hint in ipairs(swaps) do
+        local line = "|cffffb830" .. L["TOAST_SWAP_FMT"]:format(hint.name) .. "|r"
+        text = text and (text .. "\n" .. line) or line
+    end
     Anchor()
     toast.title:SetText(BiomeLine(result))
-    toast.detail:SetText(detail or "")
-    toast.detail:SetShown(detail ~= nil)
+    toast.detail:SetText(text or "")
+    toast.detail:SetShown(text ~= nil)
     toast:Show()
     if db.toastSound and PlaySound and SOUNDKIT and SOUNDKIT.IG_QUEST_LOG_OPEN then
         PlaySound(SOUNDKIT.IG_QUEST_LOG_OPEN)

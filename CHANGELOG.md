@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Swap hints: when a biome item in your bags is active here and the biome item you wear in that slot is not, an amber button appears next to the indicator. Click it to swap (out of combat only, never automatic). The zone banner mentions it too. Turn it off in the settings.
+- Biome items in your bags are learned from their tooltips too.
+
 ## 1.1.0 (2026-12-18)
 - Riverglades, Mount Hyjal, Shen'dralas, Zephras Isle and every other Forever place now match by map and area ID, so they work in every client language.
 - `/lotl ids` (developer): finds map and area IDs for places that are only known by name.

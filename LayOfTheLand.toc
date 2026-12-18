@@ -16,6 +16,7 @@ Data\Areas.lua
 Detect.lua
 Gear.lua
 UI\Pill.lua
+UI\Swap.lua
 UI\Toast.lua
 UI\Tooltip.lua
 UI\Options.lua

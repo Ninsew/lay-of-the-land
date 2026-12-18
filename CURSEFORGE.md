@@ -11,6 +11,7 @@ In WoW: Forever many trinkets, seals, rings and cloaks get a stronger effect in 
 - **Item tooltips.** Every biome item gets a line: *Active here (Desert)* or *Inactive here, needs Desert*.
 - **Learns your items.** Biome items are read from their own tooltip text, so new items work without an update (English client).
 - **Subzones and dungeons.** Gadgetzan, Booty Bay, Everlook and other towns have their own biome, and dungeons use their own biomes instead of their zone's.
+- **Swap hints.** When a biome item in your bags would be active here and the one you wear is not, an amber button appears next to the indicator. One click swaps them, out of combat only, never automatically.
 - **Light.** No libraries, no polling: it only checks when you change zone or gear.
 
 ## Commands
@@ -30,11 +31,10 @@ The game has no way for addons to read the biome, so Lay of the Land uses a zone
 Type `/lotl report` and paste the line in an issue on GitHub. That is all we need to fix it.
 
 **Does it swap gear for me?**
-Not yet. Swap hints are planned: a click to equip the right item, only out of combat, never automatic.
+Only when you click the swap button, and only out of combat. It only ever swaps one biome item for another, never your other gear.
 
 ## Planned
 
-- Swap hints from your bags
 - Biome colors on the world map
 - More languages
 

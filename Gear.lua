@@ -60,23 +60,22 @@ local function ParseLine(text)
 end
 ns.ParseBiomeLine = ParseLine
 
-local function TooltipLines(slot)
-    if C_TooltipInfo and C_TooltipInfo.GetInventoryItem then
-        local ok, data = pcall(C_TooltipInfo.GetInventoryItem, "player", slot)
-        if ok and type(data) == "table" and data.lines then
-            local out = {}
-            for i, line in ipairs(data.lines) do out[i] = line.leftText end
-            return out
-        end
+-- Left-hand text of a tooltip from C_TooltipInfo, or nil if unreadable.
+local function LinesFrom(getter, ...)
+    if not getter then return nil end
+    local ok, data = pcall(getter, ...)
+    if ok and type(data) == "table" and data.lines then
+        local out = {}
+        for i, line in ipairs(data.lines) do out[i] = line.leftText end
+        return out
     end
     return nil
 end
 
--- Read biomes from an equipped item's tooltip. Returns biomes, or false if
--- the tooltip was readable but names none, or nil if it could not be read.
-local function ScanSlot(slot)
+-- Biomes named anywhere in a tooltip. Returns biomes, or false if the tooltip
+-- was readable but names none, or nil if it could not be read.
+local function BiomesFromLines(lines)
     if not IS_ENGLISH then return nil end
-    local lines = TooltipLines(slot)
     if not lines or #lines == 0 then return nil end
     local merged, seen = {}, {}
     for _, text in ipairs(lines) do
@@ -91,6 +90,24 @@ local function ScanSlot(slot)
         end
     end
     return #merged > 0 and merged or false
+end
+
+-- Learn an item's biomes once from its tooltip. getter/args read the tooltip
+-- (e.g. C_TooltipInfo.GetBagItem, bag, slot). Returns false if the tooltip
+-- could not be read yet, true otherwise.
+function LotL:LearnItem(itemID, link, getter, ...)
+    local db = self.db
+    if not itemID or not db or db.learnedItems[itemID] ~= nil then return true end
+    if not IS_ENGLISH then return true end
+    local found = BiomesFromLines(LinesFrom(getter, ...))
+    if found then
+        db.learnedItems[itemID] = { biomes = found, name = NameFromLink(link) }
+    elseif found == false then
+        db.learnedItems[itemID] = false -- not a biome item
+    else
+        return false
+    end
+    return true
 end
 
 function LotL:GetItemBiomes(itemID, link)
@@ -124,7 +141,6 @@ end
 local retryPending = false
 
 local function Rescan()
-    local db = LotL.db
     local list = {}
     local unreadable = false
     for _, slot in ipairs(SLOTS) do
@@ -132,15 +148,9 @@ local function Rescan()
         local itemID = ItemIDFromLink(link)
         if itemID then
             -- Learn from the tooltip once per item; the text does not change.
-            if db and db.learnedItems[itemID] == nil then
-                local found = ScanSlot(slot)
-                if found then
-                    db.learnedItems[itemID] = { biomes = found, name = NameFromLink(link) }
-                elseif found == false then
-                    db.learnedItems[itemID] = false -- not a biome item
-                else
-                    unreadable = true
-                end
+            local getter = C_TooltipInfo and C_TooltipInfo.GetInventoryItem
+            if not LotL:LearnItem(itemID, link, getter, "player", slot) then
+                unreadable = true
             end
             local biomes = LotL:GetItemBiomes(itemID, link)
             if biomes then

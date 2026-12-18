@@ -172,6 +172,9 @@ local function Build()
     Header(panel, L["OPT_HEADER_TOOLTIP"], x2, y - 140)
     Checkbox(panel, "tooltipLine", L["OPT_TOOLTIP_LINE"], L["OPT_TOOLTIP_LINE_TIP"], x2, y - 158)
 
+    Header(panel, L["OPT_HEADER_SWAP"], x2, y - 196)
+    Checkbox(panel, "swapHints", L["OPT_SWAP"], L["OPT_SWAP_TIP"], x2, y - 214)
+
     local footer = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     footer:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 16, 16)
     footer:SetText(L["OPT_FOOTER"])

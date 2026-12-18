@@ -89,6 +89,18 @@ L["OPT_FOOTER"] = "Biome data: Wowhead (WoW: Forever 1.60.1). Wrong biome? Type 
 -- Toast
 L["TOAST_NOW_ACTIVE_FMT"] = "%s is now active"
 L["TOAST_NOW_INACTIVE_FMT"] = "%s is now inactive"
+L["TOAST_SWAP_FMT"] = "%s in your bags is active here"
+
+L["SWAP_TITLE"] = "Swap hint"
+L["SWAP_EQUIP_FMT"] = "Equip %s (active here)"
+L["SWAP_REPLACES_FMT"] = "instead of %s (needs %s)"
+L["SWAP_CLICK"] = "Click to swap. Out of combat only."
+L["SWAP_CLICK_MANY"] = "Click to make all these swaps. Out of combat only."
+L["SWAP_IN_COMBAT"] = "Can't swap gear in combat."
+L["SWAP_DONE_FMT"] = "Equipped %s."
+L["OPT_HEADER_SWAP"] = "Swap hints"
+L["OPT_SWAP"] = "Suggest biome items from bags"
+L["OPT_SWAP_TIP"] = "Shows a button next to the indicator when a biome item in your bags is active here and the biome item you wear in that slot is not. Click to swap, out of combat only. Never automatic."
 
 -- Words the game uses for each biome in item tooltips (enUS).
 -- Matched case-insensitively against tooltip lines. Provisional until the
