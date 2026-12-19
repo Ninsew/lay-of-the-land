@@ -29,6 +29,7 @@ local PHRASE_WORDS = {
     haunted = "haunted",
     cavernous = "underground", underground = "underground",
     stronghold = "city", city = "city",
+    strongholds = "city", cities = "city",
     volcanic = "volcanic",
 }
 
@@ -46,7 +47,14 @@ end
 -- Biomes named in one tooltip line, or nil.
 local function ParseLine(text)
     if type(text) ~= "string" then return nil end
-    local phrase = text:lower():match(" in ([%a%s,']-) areas")
+    text = text:lower()
+    -- The game writes "in Snowy areas", but "in Strongholds and Cities".
+    return ns.BiomesInPhrase(text:match(" in ([%a%s,']-) areas") or text:match(" in (strongholds and cities)"))
+end
+ns.ParseBiomeLine = ParseLine
+
+-- Biomes named in a phrase like "stronghold or city", or nil.
+function ns.BiomesInPhrase(phrase)
     if not phrase then return nil end
     local found, seen = {}, {}
     for word in phrase:gmatch("%a+") do
@@ -58,7 +66,16 @@ local function ParseLine(text)
     end
     return #found > 0 and found or nil
 end
-ns.ParseBiomeLine = ParseLine
+
+-- Biomes in the text of a buff: "In a Desert area, mounted speed increased...".
+-- Singular, with "a": item effects say "in Desert areas" and can also leave a
+-- buff outside the biome. A few buffs leave out "area": "In a Stronghold or
+-- City, healing done...".
+function ns.ParseBuffText(text)
+    if type(text) ~= "string" then return nil end
+    text = " " .. text:lower()
+    return ns.BiomesInPhrase(text:match(" in an? ([%a%s,']-) area%f[%A]") or text:match("^ in an? ([%a%s']-),"))
+end
 
 -- Left-hand text of a tooltip from C_TooltipInfo, or nil if unreadable.
 local function LinesFrom(getter, ...)
@@ -146,7 +163,7 @@ function LotL:GetItemBiomes(itemID, link)
         return learned and learned.biomes or nil
     end
     local seed = ns.SeedItems
-    local row = (itemID and seed.byID[itemID]) or (link and seed.byName[NameFromLink(link) or ""])
+    local row = itemID and seed.byID[itemID]
     return row and row.biomes or nil
 end
 
@@ -165,6 +182,7 @@ function LotL:GetItemState(biomes)
             if here == needed then return "active" end
         end
     end
+    if current.confidence == "partial" then return "unknown" end
     return "inactive"
 end
 
