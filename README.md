@@ -20,15 +20,22 @@ Entering a zone shows its biomes under the zone name.
 Biome data comes from Wowhead's Biomes Overview Guide (WoW: Forever 1.60.1).
 Wrong biome somewhere? Type `/lotl report` and paste the line in an issue.
 
+Help check the list: wear a biome item, play as usual, type `/lotl confirmed`
+and send the text with the [report form](https://forms.gle/oqbSQ9qX6Gp8mDzE9) (no login).
+[CONFIRMED.md](CONFIRMED.md) shows what is proven so far and what is most wanted.
+
 ## Limitations
 
-- The game gives addons no way to read the biome. The addon shows what
-  Wowhead's list says, so a mistake there is a mistake here.
+- The game gives addons no direct way to read the biome. The addon shows what
+  Wowhead's list says, so a mistake there is a mistake here, until a buff
+  proves it wrong.
 - Biomes are set per zone. Only some towns and places (Gadgetzan, Booty Bay,
-  Everlook...) have their own in that list. Everywhere else you see the zone's
+  Everlook...) have more of their own, on top of the zone's. Everywhere else you see the zone's
   biomes, even if the spot you stand on looks different.
-- "Active" means the item's biome matches the list. The addon does not yet
-  check that the bonus is really on.
+- "Should be active" means the item's biome matches the list. A check mark means
+  the game itself shows the bonus as a buff. 36 of the 51
+  known biome items have such a buff; use effects and procs do not.
+- No buff does not prove that a bonus is off: it may need a mount, for example.
 - New biome items are learned from tooltips on English clients only.
 
 ## Commands
@@ -37,8 +44,10 @@ Wrong biome somewhere? Type `/lotl report` and paste the line in an issue.
 - `/lotl lock` / `/lotl unlock` - lock or unlock the indicator
 - `/lotl reset` - reset the indicator position
 - `/lotl where` - print your location details (for bug reports)
-- `/lotl report` - print a one-line report string
+- `/lotl report` - a one-line report about this place, ready to copy
 - `/lotl toast` - show the biome banner now; `/lotl toast on|off`
+- `/lotl confirmed` - what your buffs have shown about biomes, ready to copy
+- `/lotl forget` - forget biomes learned from your buffs
 - `/lotl debug` - toggle debug output
 
 ## Development

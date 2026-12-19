@@ -140,7 +140,21 @@ times); the tooltip line stays (0, 1, 0). The owner remembers a buff reading
 "Mounted speed increased by 7%" in Tanaris, which is missing in Felwood. Next:
 the same run in a desert, to get the buff's spell ID.
 
-**When live confirmation ships**, update the "Limitations" section in README.md
+**Result, inside a desert (2026-12-18, The Barrens / The Tidus Stair,
+mounted):** the game shows the bonus as a buff. With The Desert Rose on, the
+player has the buff "The Desert Rose" (spell 1294646), "In a Desert area,
+mounted speed increased by 7%.", and run speed 11.69. Taking the item off
+removes both (11.41); putting it on brings both back. The item tooltip does not
+change. This corrects D-004: equip effects do show an aura in their biome.
+- The buff has the item's name, and its text names the biome ("In a Desert
+  area"), so other items may be detectable the same way. Only this one is
+  proven. Reddit reports suggest Rune of the Guard Captain works alike.
+- The speed gain is 4 points, not 7, probably because mount speed bonuses do
+  not stack and a 3% one was already on. Buffs are a better signal than stats.
+- Not known: whether the buff is there when not mounted.
+
+**When live confirmation ships** (D-009; the files are updated, the live
+page is not), update the "Limitations" section in README.md
 and "How accurate is it?" in CURSEFORGE.md (and the live CurseForge page).
 
 ## D-008 World map line and OpenMap (2026-12-18)
@@ -148,3 +162,76 @@ UI/Map.lua draws its own text under the map's area label and changes nothing
 on the map frame. With OpenMap the zone under the cursor comes from its public
 API (`OpenMapAPI.CursorPosition`, `MapAt`); no OpenMap code or data is copied.
 Its controller view is not supported.
+
+## D-009 Buffs confirm, the table still guesses (2026-12-18)
+Confirm.lua looks for buffs whose text says "In a <Biome> area" (or a known
+spell ID, for other client languages).
+- A buff adds its biome to the table's; it never removes one. It proves one
+  biome, not that the others are wrong.
+- A missing buff proves nothing, so nothing is marked inactive because of it.
+- A buff that disagrees with the table counts only after 5 s in one place, as
+  it may lag behind the zone change. Then the place (zone + subzone) is stored
+  in LayOfTheLandDB.learned. Instance rooms without a subzone name are shown
+  live but not stored: in Barrow Deeps the biome seems to differ by room.
+- The "In a ..." wording is required because use effects ("in Desert areas")
+  can leave a buff outside the biome.
+- In combat the game may hide buffs: the last state is kept until you move.
+
+## D-010 Towns add to their zone's biomes (2026-12-18)
+Wowhead lists Gadgetzan as City only. In game The Desert Rose's buff ("In a
+Desert area...") is on there, and it came back after taking the trinket off and
+putting it on again inside Gadgetzan, so it was not left over from Tanaris.
+The guide never says a subzone replaces its zone; that was our assumption.
+- Detect.lua merges the zone's biomes into every subzone row with a parentMap.
+- Only Gadgetzan + Desert is proven. Everlook, Booty Bay, Thalanaar, Ruins of
+  Lordaeron and Gates of Ahn'Qiraj follow by inference. Everlook with a snowy
+  item (Snowrunners) would be a good second check.
+- Blackrock Mountain has no single parent zone and keeps its own row.
+- Instances still never inherit.
+
+## D-011 Keep a list of proven biomes (2026-12-18)
+CONFIRMED.md holds one row per place + biome, only with proof from the game.
+Proofs.lua saves every proof in LayOfTheLandDB.proven, also when the table was
+right, after 5 s in one place. `/lotl confirmed` shows them in a copy window
+(UI/Copy.lua), because chat text cannot be copied.
+- The proven list never changes what the addon shows; `learned` does that.
+- "listed" in those lines means the addon's table, after D-010's merging.
+  Compare with Wowhead's own list when updating the count.
+
+## D-012 Missing buffs, checksum, reminder (2026-12-18)
+- No timer that checks every minute: buff, zone and mount events are faster and
+  miss less. SavedVariables are written on /reload and logout anyway.
+- LayOfTheLandDB.missing: no buff after 30 s in one place, item worn, mounted,
+  buffs readable. Every item with a known buff (D-013); only The Desert Rose
+  must also be mounted. Weak evidence; it never changes the display.
+- `/lotl confirmed` stays readable and ends with a checksum instead of being
+  encoded, so players see what they share. The code is public, so neither would
+  stop forgery; CONFIRMED.md asks for two players or a screenshot for new
+  biomes. Proofs.lua and tools/check_report.py must compute the same sum.
+- The fields are separated by ";". With "|" the game would read "|new" as a
+  line break and "|city" as a color code.
+- The login reminder shows only when there is more unshared than last time.
+
+## D-013 Biome items and their buffs from Wowhead (2026-12-18)
+Sources: Wowhead's Forever item search (effect text "areas", "Stronghold") and
+its tooltip data for each item and spell.
+- Equip effects that only work in a biome are themselves the buff. Effects that
+  are "doubled" or add something extra have a second spell for it, such as
+  Snowrunners 1308352: "In a Snowy area, spell damage and healing increased by
+  an additional 21". This is what the addon looks for, by spell ID, because the
+  names differ (Grovewalker Treads -> "Grovewalker").
+- Authority (1317999, 1287704) and Stolen Power (1318002, 1318003) exist twice
+  with the same text. Which item uses which is unknown; either counts.
+- Guidance of Ursoc and Predaceous Band share buff 1308520, whose text names no
+  biome. Not used as proof until someone sees it go away outside forests.
+- Sets with a biome bonus: Rotmender's Raiment, Krol'dok Battlegear, Violet
+  Sorcerer's Vestments. All are procs, so they have no buff to look for. The
+  real wording is "in Strongholds and Cities", without "areas".
+- `absent` is stored once per zone, `missing` per subzone, to keep reports short.
+- Only The Desert Rose's buff has been seen in game by us.
+
+## D-014 How players send reports (2026-12-18)
+Main way: a Google form without login or email (https://forms.gle/oqbSQ9qX6Gp8mDzE9), linked in the
+copy window. Second: a GitHub issue form. `tools/summarize_reports.py` reads the
+form's CSV and text files, checks each report and counts them per place.
+The link is in released versions, so keep the form open, or keep its link alive.
