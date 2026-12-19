@@ -241,3 +241,15 @@ The owner's rule: what the addon shows or says can be turned off in the
 settings. A new visible feature gets its own checkbox. Defaults keep things as
 they were, so an update changes nothing a player has already chosen.
 The zone name's tooltip is hooked, not replaced: the game's text stays.
+
+## D-016 Grow direction of the indicator (2026-12-19)
+Asked for by a player: the indicator should grow left, right or both ways when
+it gets wider. Setting `pill.grow` (CENTER, RIGHT, LEFT), a button in the
+settings that steps through them. CENTER is the default, as before.
+The pill is anchored by the edge it grows away from: LEFT edge for RIGHT, RIGHT
+edge for LEFT, the center for CENTER. After a drag the addon saves that point
+itself, worked out from GetLeft/GetRight/GetTop/GetBottom, instead of the point
+the game picks (which depends on where on the screen it was dropped). Changing
+the setting re-saves a moved pill where it stands, so it does not jump. The
+default pill under the minimap lines up with the minimap's matching edge.
+A button and not a dropdown: UIDropDownMenu may be missing or taint on this client.

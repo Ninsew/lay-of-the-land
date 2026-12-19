@@ -173,6 +173,36 @@ local function Build()
             b:SetScript("OnClick", onClick)
             col.y = col.y - 30
         end
+        -- A button that steps through choices; its text shows the current one.
+        -- values: { { value, label key }, ... }
+        function col.Choice(path, key, values)
+            local b = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+            b:SetSize(180, 22)
+            b:SetPoint("TOPLEFT", page, "TOPLEFT", x + 4, col.y - 4)
+            local function Index()
+                local current = Get(path)
+                for i, v in ipairs(values) do
+                    if v[1] == current then return i end
+                end
+                return 1
+            end
+            b.Refresh = function(self)
+                self:SetText(L[key]:format(L[values[Index()][2]]))
+            end
+            b:SetScript("OnClick", function(self)
+                Set(path, values[Index() % #values + 1][1])
+                self:Refresh()
+            end)
+            b:SetScript("OnEnter", function(self)
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:AddLine(self:GetText(), 1, 1, 1)
+                GameTooltip:AddLine(L[key .. "_TIP"], nil, nil, nil, true)
+                GameTooltip:Show()
+            end)
+            b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+            controls[#controls + 1] = b
+            col.y = col.y - 30
+        end
         return col
     end
 
@@ -185,6 +215,9 @@ local function Build()
     a.Check("showGearDots", "OPT_SHOW_DOTS")
     a.Check("showChecks", "OPT_SHOW_CHECKS")
     a.Slider("pill.scale", "OPT_SCALE", 0.7, 1.5, 0.05, Percent)
+    a.Choice("pill.grow", "OPT_GROW", {
+        { "CENTER", "GROW_CENTER" }, { "RIGHT", "GROW_RIGHT" }, { "LEFT", "GROW_LEFT" },
+    })
     a.Button("OPT_RESET_POSITION", function()
         LotL.db.pill.point = nil
         LotL.callbacks:Fire("SETTINGS_CHANGED", "pill.point")

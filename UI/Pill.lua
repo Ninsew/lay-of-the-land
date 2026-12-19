@@ -21,19 +21,46 @@ local BORDER_INACTIVE = { 0.45, 0.45, 0.45 }
 -- Position
 ---------------------------------------------------------------------------
 
+-- Which way the pill grows when it gets wider (DECISIONS.md D-016).
+-- The edge it grows away from is the one it is anchored by.
+local GROW_SIDE = { CENTER = "", RIGHT = "LEFT", LEFT = "RIGHT" }
+
+local function Grow()
+    local g = LotL.db.pill.grow
+    return GROW_SIDE[g] and g or "CENTER"
+end
+
 local function ApplyPosition()
     pill:ClearAllPoints()
     local p = LotL.db.pill.point
     if p then
         pill:SetPoint(p[1], UIParent, p[2], p[3], p[4])
     elseif Minimap then
-        pill:SetPoint("TOP", Minimap, "BOTTOM", 0, -8)
+        local side = GROW_SIDE[Grow()]
+        pill:SetPoint("TOP" .. side, Minimap, "BOTTOM" .. side, 0, -8)
     else
         pill:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -200)
     end
 end
 
+-- Saves where the pill is now, anchored by the edge that matches the grow
+-- direction, so the point the game picks after a drag does not decide it.
+-- GetLeft and SetPoint offsets are both in the pill's own scale.
 local function SavePosition()
+    local left, right = pill:GetLeft(), pill:GetRight()
+    local top, bottom = pill:GetTop(), pill:GetBottom()
+    if left and right and top and bottom then
+        local y = (top + bottom) / 2
+        local grow = Grow()
+        if grow == "RIGHT" then
+            LotL.db.pill.point = { "LEFT", "BOTTOMLEFT", left, y }
+        elseif grow == "LEFT" then
+            LotL.db.pill.point = { "RIGHT", "BOTTOMLEFT", right, y }
+        else
+            LotL.db.pill.point = { "CENTER", "BOTTOMLEFT", (left + right) / 2, y }
+        end
+        return
+    end
     local point, _, relativePoint, x, y = pill:GetPoint(1)
     LotL.db.pill.point = { point, relativePoint, x, y }
 end
@@ -283,5 +310,11 @@ LotL.callbacks:Register("CONFIRM_CHANGED", "Pill", Refresh)
 LotL.callbacks:Register("SETTINGS_CHANGED", "Pill", function(key)
     if not pill then return end
     if key == "pill.point" then ApplyPosition() end
+    if key == "pill.grow" then
+        -- A moved pill keeps its place; the default one lines up with the
+        -- minimap's matching edge.
+        if LotL.db.pill.point then SavePosition() end
+        ApplyPosition()
+    end
     Refresh()
 end)

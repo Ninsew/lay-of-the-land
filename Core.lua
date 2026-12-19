@@ -99,6 +99,7 @@ local DB_DEFAULTS = {
         locked = false,
         scale = 1,
         background = true,
+        grow = "CENTER",   -- CENTER, RIGHT or LEFT (D-016)
         point = nil, -- { point, relativePoint, x, y } once moved
     },
     showNames = true,
