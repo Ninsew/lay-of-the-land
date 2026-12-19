@@ -7,6 +7,7 @@ In WoW: Forever many trinkets, seals, rings and cloaks get a stronger effect in 
 ## Features
 
 - **Minimap indicator.** A small bar under the minimap shows your current biomes in color, plus one icon per equipped biome item: green border when it is active here, grey when it is not. Hover it for details. Shift+drag to move it.
+- **Zone name tooltip.** Point at the zone name by the minimap to see your biomes and biome gear, even with the indicator hidden.
 - **Zone banner.** When you enter a new zone, your biomes appear right under the zone name. If a biome item turns on or off, it says so: *The Desert Rose is now active*.
 - **Item tooltips.** Every biome item gets a line: *Should be active here (Desert)* or *Inactive here, needs Desert*.
 - **Learns your items.** Biome items are read from their own tooltip text, so new items work without an update (English client).
@@ -14,6 +15,7 @@ In WoW: Forever many trinkets, seals, rings and cloaks get a stronger effect in 
 - **Confirmed by the game.** When the game shows a buff for your biome item, its icon gets a check mark. If that buff proves the list wrong for a place, the addon remembers it.
 - **World map.** Point at a zone on the map to see its biomes. Works with OpenMap too.
 - **Swap hints.** When a biome item in your bags would be active here and the one you wear is not, an amber button appears next to the indicator. One click swaps them, out of combat only, never automatically.
+- **Your choice.** Every part can be turned on or off in the settings.
 - **Light.** No libraries, no polling: it only checks when your zone, gear or buffs change.
 
 ## Commands

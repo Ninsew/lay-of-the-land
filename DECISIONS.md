@@ -235,3 +235,9 @@ Main way: a Google form without login or email (https://forms.gle/oqbSQ9qX6Gp8mD
 copy window. Second: a GitHub issue form. `tools/summarize_reports.py` reads the
 form's CSV and text files, checks each report and counts them per place.
 The link is in released versions, so keep the form open, or keep its link alive.
+
+## D-015 Every choice has a setting (2026-12-19)
+The owner's rule: what the addon shows or says can be turned off in the
+settings. A new visible feature gets its own checkbox. Defaults keep things as
+they were, so an update changes nothing a player has already chosen.
+The zone name's tooltip is hooked, not replaced: the game's text stays.

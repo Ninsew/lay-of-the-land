@@ -2,12 +2,12 @@
 --   Wasteland · Desert                    (biome colors)
 --   The Desert Rose is now active          (only when gear changes state)
 -- Shown when you enter a new zone and whenever the biome set changes.
--- Fades in 0.3 s, stays 2.5 s, fades out 0.6 s. Not in combat unless enabled.
+-- Fades in 0.3 s, stays 2.5 s (setting), fades out 0.6 s. Not in combat unless enabled.
 local _, ns = ...
 local LotL = ns.LotL
 local L = ns.L
 
-local FADE_IN, HOLD, FADE_OUT = 0.3, 2.5, 0.6
+local FADE_IN, FADE_OUT = 0.3, 0.6
 
 local toast
 local elapsed = 0
@@ -23,12 +23,13 @@ end
 
 local function OnUpdate(self, dt)
     elapsed = elapsed + dt
+    local hold = LotL.db.toastHold or 2.5
     if elapsed < FADE_IN then
         self:SetAlpha(elapsed / FADE_IN)
-    elseif elapsed < FADE_IN + HOLD then
+    elseif elapsed < FADE_IN + hold then
         self:SetAlpha(1)
-    elseif elapsed < FADE_IN + HOLD + FADE_OUT then
-        self:SetAlpha(1 - (elapsed - FADE_IN - HOLD) / FADE_OUT)
+    elseif elapsed < FADE_IN + hold + FADE_OUT then
+        self:SetAlpha(1 - (elapsed - FADE_IN - hold) / FADE_OUT)
     else
         self:Hide()
     end
@@ -110,7 +111,7 @@ function LotL:ShowBiomeToast(detail, force)
     -- Swap hints are worked out fresh each time, so they never stack.
     local text = detail
     local inCombat = InCombatLockdown and InCombatLockdown()
-    local swaps = (self.GetSwapHints and not inCombat) and self:GetSwapHints() or {}
+    local swaps = (self.GetSwapHints and db.toastSwaps and not inCombat) and self:GetSwapHints() or {}
     for _, hint in ipairs(swaps) do
         local line = "|cffffb830" .. L["TOAST_SWAP_FMT"]:format(hint.name) .. "|r"
         text = text and (text .. "\n" .. line) or line
@@ -143,5 +144,5 @@ end)
 -- Biome changed inside a zone too (e.g. riding into Gadgetzan).
 LotL.callbacks:Register("BIOME_CHANGED", "Toast", function(new, old)
     if not old then return end -- login: the zone event covers it
-    LotL:ShowBiomeToast(GearLines(new, old))
+    LotL:ShowBiomeToast(LotL.db.toastGear and GearLines(new, old) or nil)
 end)

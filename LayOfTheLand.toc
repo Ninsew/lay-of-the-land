@@ -19,6 +19,7 @@ Confirm.lua
 Proofs.lua
 UI\Copy.lua
 UI\Pill.lua
+UI\ZoneText.lua
 UI\Swap.lua
 UI\Toast.lua
 UI\Map.lua

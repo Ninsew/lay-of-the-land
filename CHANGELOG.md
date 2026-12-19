@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Point at the zone name by the minimap to see your biomes, and whether your biome gear is active. Works with the indicator hidden.
+- More settings: the indicator's background and check marks, the zone name's tooltip and its gear lines, gear and swap lines in the banner, how long the banner stays, and the chat line when a buff proves the list wrong.
+- The settings page scrolls.
+
 ## 1.3.0 (2026-12-19)
 - Confirmed by the game: when the game shows a buff for your biome item (like "In a Desert area, mounted speed increased by 7%"), its icon gets a check mark and the tooltip says so. Without the buff, the tooltip now says "Should be active here".
 - If such a buff proves a biome the list does not have for a place, the addon shows it, remembers the place and asks you to share it.

@@ -98,13 +98,20 @@ local DB_DEFAULTS = {
         shown = true,
         locked = false,
         scale = 1,
+        background = true,
         point = nil, -- { point, relativePoint, x, y } once moved
     },
     showNames = true,
     showGearDots = true,
+    showChecks = true,
+    zoneTooltip = true,
+    zoneTooltipGear = true,
     toasts = true,
     toastsInCombat = false,
     toastSound = false,
+    toastGear = true,
+    toastSwaps = true,
+    toastHold = 2.5,   -- seconds
     tooltipLine = true,
     swapHints = true,
     mapBiomes = true,
@@ -113,6 +120,7 @@ local DB_DEFAULTS = {
     proven = {},       -- place -> { biome = proof }, for the project's list (Proofs.lua)
     missing = {},      -- same, where an expected buff did not come
     shareReminder = true,
+    newPlaceMessage = true,
     learnedItems = {}, -- itemID -> biomes, found by tooltip scanning
 }
 

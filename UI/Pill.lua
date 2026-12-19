@@ -95,6 +95,11 @@ local function Refresh()
     end
     pill:Show()
     pill:SetScale(db.pill.scale or 1)
+    if pill.SetBackdrop then
+        local alpha = db.pill.background and 1 or 0
+        pill:SetBackdropColor(0, 0, 0, 0.7 * alpha)
+        pill:SetBackdropBorderColor(0.6, 0.6, 0.6, 0.9 * alpha)
+    end
 
     local result = LotL:GetCurrentBiomes()
     local x = PAD_X
@@ -158,7 +163,7 @@ local function Refresh()
         dot.border:Show()
         dot.icon:Show()
         dot.question:SetShown(state == "unknown")
-        dot.check:SetShown(LotL:IsConfirmed(item.itemID))
+        dot.check:SetShown(db.showChecks and LotL:IsConfirmed(item.itemID))
         x = x + DOT_SIZE + 2 + GAP
         height = DOT_SIZE + 2
     end
@@ -178,6 +183,22 @@ local SOURCE_TEXT = {
     game = "SOURCE_GAME",
 }
 
+-- One line per worn biome item. Also used by the zone name's tooltip.
+function LotL:AddGearLines(tooltip)
+    for _, item in ipairs(self:GetBiomeItems()) do
+        local state = self:GetWornState(item)
+        local needs = {}
+        for i, id in ipairs(item.biomes) do needs[i] = ns.Biomes[id] and ns.Biomes[id].name or id end
+        if state == "active" then
+            local fmt = self:IsConfirmed(item.itemID) and "ITEM_CONFIRMED_FMT" or "ITEM_ACTIVE_FMT"
+            tooltip:AddLine(L[fmt]:format(item.name), 0.25, 0.9, 0.25)
+        else
+            local fmt = state == "inactive" and "ITEM_NEEDS_FMT" or "ITEM_UNKNOWN_FMT"
+            tooltip:AddLine(L[fmt]:format(item.name, table.concat(needs, " / ")), 0.6, 0.6, 0.6)
+        end
+    end
+end
+
 local function ShowTooltip(self)
     local result = LotL:GetCurrentBiomes()
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
@@ -194,22 +215,9 @@ local function ShowTooltip(self)
     GameTooltip:AddLine(L[SOURCE_TEXT[result.source] or "SOURCE_NONE"]
         .. (result.key and (" (" .. result.key .. ")") or ""), 0.7, 0.7, 0.7)
 
-    local items = LotL:GetBiomeItems()
-    if #items > 0 then
+    if #LotL:GetBiomeItems() > 0 then
         GameTooltip:AddLine(" ")
-        for _, item in ipairs(items) do
-            local state = LotL:GetWornState(item)
-            local needs = {}
-            for i, id in ipairs(item.biomes) do needs[i] = ns.Biomes[id] and ns.Biomes[id].name or id end
-            if state == "active" then
-                local fmt = LotL:IsConfirmed(item.itemID) and "ITEM_CONFIRMED_FMT" or "ITEM_ACTIVE_FMT"
-                GameTooltip:AddLine(L[fmt]:format(item.name), 0.25, 0.9, 0.25)
-            elseif state == "inactive" then
-                GameTooltip:AddLine(L["ITEM_NEEDS_FMT"]:format(item.name, table.concat(needs, " / ")), 0.6, 0.6, 0.6)
-            else
-                GameTooltip:AddLine(L["ITEM_UNKNOWN_FMT"]:format(item.name, table.concat(needs, " / ")), 0.6, 0.6, 0.6)
-            end
-        end
+        LotL:AddGearLines(GameTooltip)
     end
 
     GameTooltip:AddLine(" ")
@@ -236,8 +244,6 @@ local function Create()
             tile = true, tileSize = 16, edgeSize = 10,
             insets = { left = 2, right = 2, top = 2, bottom = 2 },
         })
-        pill:SetBackdropColor(0, 0, 0, 0.7)
-        pill:SetBackdropBorderColor(0.6, 0.6, 0.6, 0.9)
     end
 
     pill:SetScript("OnDragStart", function(self)

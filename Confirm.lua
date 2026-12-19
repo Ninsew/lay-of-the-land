@@ -101,7 +101,9 @@ local function Remember(key, biome, spellID)
     if row and row[biome] then return end
     learned[key] = row or {}
     learned[key][biome] = spellID
-    LotL:Print(L["CONFIRM_NEW_PLACE_FMT"]:format(ns.ColoredBiomeName(biome)))
+    if LotL.db.newPlaceMessage then
+        LotL:Print(L["CONFIRM_NEW_PLACE_FMT"]:format(ns.ColoredBiomeName(biome)))
+    end
 end
 
 local Schedule

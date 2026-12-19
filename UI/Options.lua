@@ -58,8 +58,11 @@ local function Checkbox(parent, path, label, tooltip, x, y)
     return cb
 end
 
+local function Percent(v) return ("%d%%"):format(math.floor(v * 100 + 0.5)) end
+local function Seconds(v) return L["SECONDS_FMT"]:format(v) end
+
 -- A plain native-looking slider; no template, so it works on every client.
-local function Slider(parent, path, label, minValue, maxValue, step, x, y)
+local function Slider(parent, path, label, minValue, maxValue, step, fmt, x, y)
     local holder = CreateFrame("Frame", nil, parent)
     holder:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
     holder:SetSize(240, 44)
@@ -86,13 +89,13 @@ local function Slider(parent, path, label, minValue, maxValue, step, x, y)
 
     local low = holder:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     low:SetPoint("TOPLEFT", slider, "BOTTOMLEFT", 0, -1)
-    low:SetText(minValue)
+    low:SetText(fmt(minValue))
     local high = holder:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     high:SetPoint("TOPRIGHT", slider, "BOTTOMRIGHT", 0, -1)
-    high:SetText(maxValue)
+    high:SetText(fmt(maxValue))
 
     local function Label(v)
-        title:SetText(("%s: %d%%"):format(label, math.floor(v * 100 + 0.5)))
+        title:SetText(label .. ": " .. fmt(v))
     end
     slider:SetScript("OnValueChanged", function(self, value)
         value = math.floor(value / step + 0.5) * step
@@ -139,47 +142,78 @@ local function Build()
     sub:SetJustifyH("LEFT")
     sub:SetText(L["OPT_SUBTITLE"])
 
-    local x, y = 16, -64
-    Header(panel, L["OPT_HEADER_PILL"], x, y)
-    Checkbox(panel, "pill.shown", L["OPT_SHOW_PILL"], L["OPT_SHOW_PILL_TIP"], x, y - 18)
-    Checkbox(panel, "pill.locked", L["OPT_LOCK_PILL"], L["OPT_LOCK_PILL_TIP"], x, y - 44)
-    Checkbox(panel, "showNames", L["OPT_SHOW_NAMES"], L["OPT_SHOW_NAMES_TIP"], x, y - 70)
-    Checkbox(panel, "showGearDots", L["OPT_SHOW_DOTS"], L["OPT_SHOW_DOTS_TIP"], x, y - 96)
-    Slider(panel, "pill.scale", L["OPT_SCALE"], 0.7, 1.5, 0.05, x + 4, y - 130)
+    -- Scrolls, so every setting can be reached in a small options window.
+    local scroll = CreateFrame("ScrollFrame", "LayOfTheLandOptionsScroll", panel, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -58)
+    scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -28, 34)
+    local page = CreateFrame("Frame", nil, scroll)
+    scroll:SetScrollChild(page)
 
-    local reset = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    reset:SetSize(140, 22)
-    reset:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 4, y - 184)
-    reset:SetText(L["OPT_RESET_POSITION"])
-    reset:SetScript("OnClick", function()
+    -- Each column is filled from the top; y is where the next thing goes.
+    local function Column(x)
+        local col = { y = -4 }
+        function col.Header(key)
+            if col.y < -4 then col.y = col.y - 12 end
+            Header(page, L[key], x, col.y)
+            col.y = col.y - 18
+        end
+        function col.Check(path, key)
+            Checkbox(page, path, L[key], L[key .. "_TIP"], x, col.y)
+            col.y = col.y - 26
+        end
+        function col.Slider(path, key, low, high, step, fmt)
+            Slider(page, path, L[key], low, high, step, fmt, x + 4, col.y - 8)
+            col.y = col.y - 62
+        end
+        function col.Button(key, onClick)
+            local b = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+            b:SetSize(140, 22)
+            b:SetPoint("TOPLEFT", page, "TOPLEFT", x + 4, col.y - 4)
+            b:SetText(L[key])
+            b:SetScript("OnClick", onClick)
+            col.y = col.y - 30
+        end
+        return col
+    end
+
+    local a = Column(16)
+    a.Header("OPT_HEADER_PILL")
+    a.Check("pill.shown", "OPT_SHOW_PILL")
+    a.Check("pill.locked", "OPT_LOCK_PILL")
+    a.Check("pill.background", "OPT_BACKGROUND")
+    a.Check("showNames", "OPT_SHOW_NAMES")
+    a.Check("showGearDots", "OPT_SHOW_DOTS")
+    a.Check("showChecks", "OPT_SHOW_CHECKS")
+    a.Slider("pill.scale", "OPT_SCALE", 0.7, 1.5, 0.05, Percent)
+    a.Button("OPT_RESET_POSITION", function()
         LotL.db.pill.point = nil
         LotL.callbacks:Fire("SETTINGS_CHANGED", "pill.point")
         LotL:Print(L["POSITION_RESET"])
     end)
+    a.Header("OPT_HEADER_ZONE")
+    a.Check("zoneTooltip", "OPT_ZONE")
+    a.Check("zoneTooltipGear", "OPT_ZONE_GEAR")
+    a.Header("OPT_HEADER_MAP")
+    a.Check("mapBiomes", "OPT_MAP")
 
-    Header(panel, L["OPT_HEADER_MAP"], x, y - 222)
-    Checkbox(panel, "mapBiomes", L["OPT_MAP"], L["OPT_MAP_TIP"], x, y - 240)
+    local b = Column(320)
+    b.Header("OPT_HEADER_BANNER")
+    b.Check("toasts", "OPT_TOASTS")
+    b.Check("toastsInCombat", "OPT_TOASTS_COMBAT")
+    b.Check("toastGear", "OPT_TOAST_GEAR")
+    b.Check("toastSwaps", "OPT_TOAST_SWAPS")
+    b.Check("toastSound", "OPT_TOAST_SOUND")
+    b.Slider("toastHold", "OPT_TOAST_HOLD", 1, 8, 0.5, Seconds)
+    b.Button("OPT_PREVIEW_BANNER", function() LotL:ShowBiomeToast(nil, true) end)
+    b.Header("OPT_HEADER_TOOLTIP")
+    b.Check("tooltipLine", "OPT_TOOLTIP_LINE")
+    b.Header("OPT_HEADER_SWAP")
+    b.Check("swapHints", "OPT_SWAP")
+    b.Header("OPT_HEADER_SHARE")
+    b.Check("shareReminder", "OPT_SHARE")
+    b.Check("newPlaceMessage", "OPT_NEW_PLACE")
 
-    local x2 = 320
-    Header(panel, L["OPT_HEADER_BANNER"], x2, y)
-    Checkbox(panel, "toasts", L["OPT_TOASTS"], L["OPT_TOASTS_TIP"], x2, y - 18)
-    Checkbox(panel, "toastsInCombat", L["OPT_TOASTS_COMBAT"], L["OPT_TOASTS_COMBAT_TIP"], x2, y - 44)
-    Checkbox(panel, "toastSound", L["OPT_TOAST_SOUND"], nil, x2, y - 70)
-
-    local preview = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    preview:SetSize(140, 22)
-    preview:SetPoint("TOPLEFT", panel, "TOPLEFT", x2 + 4, y - 102)
-    preview:SetText(L["OPT_PREVIEW_BANNER"])
-    preview:SetScript("OnClick", function() LotL:ShowBiomeToast(nil, true) end)
-
-    Header(panel, L["OPT_HEADER_TOOLTIP"], x2, y - 140)
-    Checkbox(panel, "tooltipLine", L["OPT_TOOLTIP_LINE"], L["OPT_TOOLTIP_LINE_TIP"], x2, y - 158)
-
-    Header(panel, L["OPT_HEADER_SWAP"], x2, y - 196)
-    Checkbox(panel, "swapHints", L["OPT_SWAP"], L["OPT_SWAP_TIP"], x2, y - 214)
-
-    Header(panel, L["OPT_HEADER_SHARE"], x2, y - 252)
-    Checkbox(panel, "shareReminder", L["OPT_SHARE"], L["OPT_SHARE_TIP"], x2, y - 270)
+    page:SetSize(600, 8 - math.min(a.y, b.y))
 
     local footer = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     footer:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 16, 16)
