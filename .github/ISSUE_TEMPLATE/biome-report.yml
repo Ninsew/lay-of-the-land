@@ -1,0 +1,25 @@
+name: Biome report
+description: Share what your buffs have shown (/lotl confirmed)
+title: "Biome report"
+labels: ["biome report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to check the biome list! In game, type `/lotl confirmed`, press Ctrl+C and paste the text below.
+        The text has no character name in it, but your GitHub name is public here.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: The whole text, from LOTLOK1 to CHECK.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: A screenshot of the buff helps a lot for places marked "new".
+    validations:
+      required: false

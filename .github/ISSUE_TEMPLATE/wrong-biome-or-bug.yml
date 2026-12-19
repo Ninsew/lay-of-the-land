@@ -1,0 +1,18 @@
+name: Wrong biome or bug
+description: A place shows the wrong biome, or something does not work
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did the addon show, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: Report line
+      description: Type /lotl report in that place, press Ctrl+C and paste the line here.
+      render: text
+    validations:
+      required: false

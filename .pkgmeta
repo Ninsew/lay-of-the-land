@@ -8,4 +8,5 @@ ignore:
   - tools
   - assets
   - DECISIONS.md
+  - CONFIRMED.md
   - CURSEFORGE.md
