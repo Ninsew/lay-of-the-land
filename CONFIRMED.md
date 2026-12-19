@@ -4,14 +4,15 @@ Biomes the game itself has proven, by showing the buff of a biome item ("In a
 Desert area, ..."). One buff proves one biome in one place, so each row is a
 place **and** a biome.
 
-**Confirmed: 2 of the 216 place + biome pairs in Wowhead's list, plus 1 pair
+**Confirmed: 3 of the 216 place + biome pairs in Wowhead's list, plus 1 pair
 the list does not have.**
 
 | Place | Biome | In Wowhead's list | Item (buff) | Proof | Date |
 |---|---|---|---|---|---|
-| The Barrens (The Tidus Stair) | Desert | Yes | The Desert Rose (1294646) | Log: buff and speed went and came back with the trinket | 2026-12-18 |
+| The Barrens (The Tidus Stair, Northwatch Hold) | Desert | Yes | The Desert Rose (1294646) | Log: buff and speed went and came back with the trinket | 2026-12-18 |
 | Gadgetzan | Desert | No, only City | The Desert Rose (1294646) | Screenshot; buff came back after taking the trinket off and on there; report | 2026-12-18 |
 | Tanaris | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-19 |
+| Durotar | Desert | Yes | The Desert Rose (1294646) | Saved data | 2026-12-19 |
 
 ## Most wanted
 
@@ -23,7 +24,7 @@ Tests that would settle the most. Any other biome item helps too.
 | Barrow Deeps, room by room | Snowrunners | Can the biome change inside a raid? |
 | Stormwind City, Booty Bay | Rune of the Guard Captain, or another forest item | Towns and capitals in forest zones |
 | Any capital or neutral town | Black Horn Necklace | No City proof at all yet |
-| Durotar, Thousand Needles, Desolace, Silithus | The Desert Rose, mounted | Quick rides, one biome each |
+| Thousand Needles, Desolace, Silithus | The Desert Rose, mounted | Quick rides, one biome each |
 
 ## Waiting for proof
 
@@ -40,6 +41,7 @@ mounted, which is enough for The Desert Rose elsewhere.
 |---|---|---|---|
 | Felwood (Talonbranch Glade) | Desert (not in the list either) | The Desert Rose | 2026-12-18 |
 | Un'Goro Crater (The Marshlands) | Desert (not in the list either) | The Desert Rose | 2026-12-18 |
+| Teldrassil (Rut'theran Village) | Desert (not in the list either) | The Desert Rose | 2026-12-19 |
 
 ## How to help
 
