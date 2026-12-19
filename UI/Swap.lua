@@ -87,7 +87,7 @@ function LotL:GetSwapHints()
                 if biomes and self:GetItemState(biomes) == "active" and not OnCooldown(bag, slot) then
                     for _, invSlot in ipairs(slots) do
                         local w = worn[invSlot]
-                        if w and not w.set and not taken[invSlot] and self:GetItemState(w.biomes) == "inactive" then
+                        if w and not w.set and not taken[invSlot] and self:GetWornState(w) == "inactive" then
                             taken[invSlot] = true
                             wornIDs[itemID] = true -- unique items: suggest once
                             hints[#hints + 1] = {

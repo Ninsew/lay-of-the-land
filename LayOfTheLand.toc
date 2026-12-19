@@ -15,6 +15,9 @@ Data\Items.lua
 Data\Areas.lua
 Detect.lua
 Gear.lua
+Confirm.lua
+Proofs.lua
+UI\Copy.lua
 UI\Pill.lua
 UI\Swap.lua
 UI\Toast.lua

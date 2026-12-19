@@ -109,7 +109,10 @@ local DB_DEFAULTS = {
     swapHints = true,
     mapBiomes = true,
     debug = false,
-    learned = {},      -- area key -> biomes, from confirmed detections (phase 4)
+    learned = {},      -- place -> { biome = spellID }, proven by a buff (Confirm.lua)
+    proven = {},       -- place -> { biome = proof }, for the project's list (Proofs.lua)
+    missing = {},      -- same, where an expected buff did not come
+    shareReminder = true,
     learnedItems = {}, -- itemID -> biomes, found by tooltip scanning
 }
 
@@ -137,9 +140,10 @@ LotL:RegisterEvent("ADDON_LOADED", function(_, name)
     ApplyDefaults(LayOfTheLandDB, DB_DEFAULTS)
     ApplyDefaults(LayOfTheLandCharDB, CHAR_DEFAULTS)
     -- 2: set bonuses are told apart from the item's own effects.
-    if LayOfTheLandDB.learnedVersion ~= 2 then
+    -- 3: "in Strongholds and Cities" is understood.
+    if LayOfTheLandDB.learnedVersion ~= 3 then
         LayOfTheLandDB.learnedItems = {}
-        LayOfTheLandDB.learnedVersion = 2
+        LayOfTheLandDB.learnedVersion = 3
     end
     LotL.db = LayOfTheLandDB
     LotL.charDB = LayOfTheLandCharDB
@@ -208,7 +212,7 @@ end
 
 local function PrintHelp()
     LotL:Print(L["HELP_HEADER"])
-    for _, key in ipairs({ "HELP_OPEN", "HELP_LOCK", "HELP_RESET", "HELP_WHERE", "HELP_REPORT", "HELP_TOAST", "HELP_DEBUG" }) do
+    for _, key in ipairs({ "HELP_OPEN", "HELP_LOCK", "HELP_RESET", "HELP_WHERE", "HELP_REPORT", "HELP_CONFIRMED", "HELP_TOAST", "HELP_FORGET", "HELP_DEBUG" }) do
         DEFAULT_CHAT_FRAME:AddMessage("  " .. L[key])
     end
 end
@@ -239,7 +243,12 @@ end
 
 commands["report"] = function()
     if LotL.GetReportString then
-        LotL:Print(LotL:GetReportString())
+        local text = LotL:GetReportString()
+        if LotL.ShowCopyText then
+            LotL:ShowCopyText(L["REPORT_TITLE"], text, "https://github.com/Ninsew/lay-of-the-land/issues")
+        else
+            LotL:Print(text)
+        end
     else
         LotL:PrintWhere()
     end
@@ -254,6 +263,16 @@ end
 commands["debug"] = function()
     LotL.db.debug = not LotL.db.debug
     LotL:Print(LotL.db.debug and L["DEBUG_ON"] or L["DEBUG_OFF"])
+end
+
+-- Everything the player's buffs have proven so far, ready to paste.
+commands["confirmed"] = function()
+    LotL:ShowProofs()
+end
+
+-- Drop the places learned from buffs.
+commands["forget"] = function()
+    LotL:ForgetPlaces()
 end
 
 commands["toast"] = function(msg)

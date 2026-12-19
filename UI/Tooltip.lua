@@ -1,5 +1,6 @@
 -- Lay of the Land: one line at the bottom of every biome item's tooltip.
---   Lay of the Land: Active here (Desert)            green
+--   Lay of the Land: Active here (Desert), confirmed by the game   green
+--   Lay of the Land: Should be active here (Desert)                green
 --   Lay of the Land: Inactive here, needs Desert     grey
 local _, ns = ...
 local LotL = ns.LotL
@@ -35,6 +36,12 @@ local function AddLine(tooltip, itemID, link, texts)
     local prefix = L["ADDON_NAME"] .. ": "
     if scan and scan.need then
         tooltip:AddLine(prefix .. L["TOOLTIP_SET_FMT"]:format(NeedsText(biomes), scan.need), 0.6, 0.6, 0.6)
+        tooltip:Show()
+        return
+    end
+
+    if LotL:IsConfirmed(itemID) then
+        tooltip:AddLine(prefix .. L["TOOLTIP_CONFIRMED_FMT"]:format(NeedsText(biomes)), 0.25, 0.9, 0.25)
         tooltip:Show()
         return
     end

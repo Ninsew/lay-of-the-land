@@ -80,7 +80,7 @@ local function GearLines(new, old)
         local now = new.confidence ~= "unknown" and IsActiveIn(item.biomes, new.biomes)
         if now and not was then
             lines[#lines + 1] = "|cff40e640" .. L["TOAST_NOW_ACTIVE_FMT"]:format(item.name) .. "|r"
-        elseif was and not now then
+        elseif was and not now and new.confidence == "known" then
             lines[#lines + 1] = "|cffaaaaaa" .. L["TOAST_NOW_INACTIVE_FMT"]:format(item.name) .. "|r"
         end
     end

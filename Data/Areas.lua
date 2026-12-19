@@ -8,8 +8,9 @@
 -- Row kinds:
 --   zone     outdoor zone, keyed by uiMapID (map).
 --   subzone  part of a zone with its own biomes (Gadgetzan, Booty Bay...).
---            Replaces the zone's biomes. Keyed by area ID where known (works
---            in every locale), otherwise by English subzone name.
+--            Listed as Wowhead has them; Detect.lua adds the zone's biomes
+--            (parentMap). Keyed by area ID where known (works in every
+--            locale), otherwise by English subzone name.
 --   instance dungeon, raid or battleground, keyed by instanceID
 --            (8th return of GetInstanceInfo). Dungeons never inherit the
 --            biomes of the zone they sit in.

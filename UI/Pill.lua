@@ -68,6 +68,10 @@ local function GetDot(i)
     dot.question = pill:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     dot.question:SetPoint("BOTTOMRIGHT", dot.icon, "BOTTOMRIGHT", 1, -1)
     dot.question:SetText("?")
+    dot.check = pill:CreateTexture(nil, "OVERLAY")
+    dot.check:SetSize(10, 10)
+    dot.check:SetPoint("BOTTOMRIGHT", dot.border, "BOTTOMRIGHT", 3, -3)
+    dot.check:SetTexture("Interface\\RaidFrame\\ReadyCheck-Ready")
     dots[i] = dot
     return dot
 end
@@ -143,7 +147,7 @@ local function Refresh()
     if #items > 0 then x = x + GAP + 2 end
     for i, item in ipairs(items) do
         local dot = GetDot(i)
-        local state = LotL:GetItemState(item.biomes)
+        local state = LotL:GetWornState(item)
         dot.icon:SetTexture(item.icon)
         dot.icon:SetDesaturated(state ~= "active")
         dot.icon:SetAlpha(state == "active" and 1 or 0.6)
@@ -154,6 +158,7 @@ local function Refresh()
         dot.border:Show()
         dot.icon:Show()
         dot.question:SetShown(state == "unknown")
+        dot.check:SetShown(LotL:IsConfirmed(item.itemID))
         x = x + DOT_SIZE + 2 + GAP
         height = DOT_SIZE + 2
     end
@@ -170,6 +175,7 @@ end
 local SOURCE_TEXT = {
     table = "SOURCE_TABLE",
     none = "SOURCE_NONE",
+    game = "SOURCE_GAME",
 }
 
 local function ShowTooltip(self)
@@ -181,7 +187,8 @@ local function ShowTooltip(self)
     else
         for _, id in ipairs(result.biomes) do
             local b = ns.Biomes[id]
-            GameTooltip:AddLine(b.name, b.r, b.g, b.b)
+            local proven = result.extra and result.extra[id] == "live"
+            GameTooltip:AddLine(proven and L["BIOME_CONFIRMED_FMT"]:format(b.name) or b.name, b.r, b.g, b.b)
         end
     end
     GameTooltip:AddLine(L[SOURCE_TEXT[result.source] or "SOURCE_NONE"]
@@ -191,11 +198,12 @@ local function ShowTooltip(self)
     if #items > 0 then
         GameTooltip:AddLine(" ")
         for _, item in ipairs(items) do
-            local state = LotL:GetItemState(item.biomes)
+            local state = LotL:GetWornState(item)
             local needs = {}
             for i, id in ipairs(item.biomes) do needs[i] = ns.Biomes[id] and ns.Biomes[id].name or id end
             if state == "active" then
-                GameTooltip:AddLine(L["ITEM_ACTIVE_FMT"]:format(item.name), 0.25, 0.9, 0.25)
+                local fmt = LotL:IsConfirmed(item.itemID) and "ITEM_CONFIRMED_FMT" or "ITEM_ACTIVE_FMT"
+                GameTooltip:AddLine(L[fmt]:format(item.name), 0.25, 0.9, 0.25)
             elseif state == "inactive" then
                 GameTooltip:AddLine(L["ITEM_NEEDS_FMT"]:format(item.name, table.concat(needs, " / ")), 0.6, 0.6, 0.6)
             else
@@ -265,6 +273,7 @@ LotL.callbacks:Register("READY", "Pill", function()
 end)
 LotL.callbacks:Register("BIOME_CHANGED", "Pill", Refresh)
 LotL.callbacks:Register("GEAR_CHANGED", "Pill", Refresh)
+LotL.callbacks:Register("CONFIRM_CHANGED", "Pill", Refresh)
 LotL.callbacks:Register("SETTINGS_CHANGED", "Pill", function(key)
     if not pill then return end
     if key == "pill.point" then ApplyPosition() end

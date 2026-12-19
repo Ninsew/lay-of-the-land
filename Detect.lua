@@ -5,7 +5,10 @@
 --
 -- Public:
 --   LotL:GetCurrentBiomes() -> { biomes = {...}, source,
---                                confidence ("known" | "unknown"),
+--                                confidence ("known" | "partial" | "unknown"),
+--                                ("partial": only proven by a buff, so
+--                                other biomes may be missing)
+--                                extra = { [biome] = "live" | "learned" },
 --                                key, matchedBy, ctx }
 --   callback "BIOME_CHANGED" (new, old)
 local _, ns = ...
@@ -40,6 +43,23 @@ local function BuildIndexes()
             if ok and type(localName) == "string" and localName ~= "" then
                 AddTo(byLocalName, strtrim(localName), row)
             end
+        end
+    end
+    -- A town also has the biomes of the zone around it: The Desert Rose works
+    -- in Gadgetzan (DECISIONS.md D-010).
+    for _, row in ipairs(ns.Areas.rows) do
+        local zone = row.kind == "subzone" and byMap[row.parentMap or 0]
+        if zone then
+            local merged, have = {}, {}
+            for _, list in ipairs({ row.biomes, zone.biomes }) do
+                for _, id in ipairs(list) do
+                    if not have[id] then
+                        have[id] = true
+                        merged[#merged + 1] = id
+                    end
+                end
+            end
+            row.biomes = merged
         end
     end
 end
@@ -109,7 +129,7 @@ local function Lookup(ctx)
         return nil, "instance"
     end
 
-    -- 2. Subzone overrides (Gadgetzan, Booty Bay...).
+    -- 2. Subzones with biomes on top of their zone's (Gadgetzan, Booty Bay...).
     if ctx.subzone then
         local row = FirstOfKind(byLocalName[ctx.subzone], SUBZONE_KINDS, ctx)
         if row then return row, "subzone" end
@@ -154,6 +174,36 @@ local function SortedBiomes(list)
     return out
 end
 
+-- Biomes the table gives a place, before any proof from the game.
+local function TableBiomes(ctx)
+    BuildIndexes()
+    local row = Lookup(ctx)
+    return row and row.biomes or {}
+end
+
+-- Add biomes the game has proven here (Confirm.lua) to the table's.
+local function AddProven(result)
+    local extra = LotL.GetExtraBiomes and LotL:GetExtraBiomes(result.ctx) or {}
+    result.extra = extra
+    local have = {}
+    for _, id in ipairs(result.biomes) do have[id] = true end
+    local added = false
+    for id in pairs(extra) do
+        if not have[id] then
+            result.biomes[#result.biomes + 1] = id
+            added = true
+        end
+    end
+    if added then
+        result.biomes = SortedBiomes(result.biomes)
+        if result.confidence == "unknown" then
+            result.confidence = "partial"
+            result.source = "game"
+        end
+    end
+    return result
+end
+
 local function Evaluate()
     BuildIndexes()
     local ctx = LotL:GetLocationContext()
@@ -177,7 +227,7 @@ local function Evaluate()
             ctx = ctx,
         }
     end
-    return result
+    return AddProven(result)
 end
 
 local current
@@ -193,6 +243,10 @@ local function Update()
         LotL:Debug("Biome:", table.concat(new.biomes, ", "), "(" .. tostring(new.key) .. ", " .. new.matchedBy .. ")")
         LotL.callbacks:Fire("BIOME_CHANGED", new, old)
     end
+end
+
+function LotL:RefreshBiomes()
+    Update()
 end
 
 -- Zone text can lag a frame behind the event; collapse bursts into one check.
@@ -220,6 +274,7 @@ end
 function LotL:GetReportString()
     local r = self:GetCurrentBiomes()
     local c = r.ctx
+    local proof = self.GetProofText and self:GetProofText()
     return table.concat({
         "LOTL1",
         "v=" .. tostring(self.version),
@@ -230,7 +285,7 @@ function LotL:GetReportString()
         "biomes=" .. table.concat(r.biomes, ","),
         "by=" .. tostring(r.matchedBy),
         "loc=" .. GetLocale(),
-    }, "|")
+    }, "|") .. (proof and ("|proof=" .. proof) or "")
 end
 
 ---------------------------------------------------------------------------
@@ -293,7 +348,7 @@ end
 
 ns.Detect = {
     Lookup = Lookup, Evaluate = Evaluate,
-    LookupMap = LookupMap, SortedBiomes = SortedBiomes,
+    LookupMap = LookupMap, SortedBiomes = SortedBiomes, TableBiomes = TableBiomes,
 }
 
 LotL.callbacks:Register("READY", "Detect", function()
