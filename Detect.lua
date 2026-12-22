@@ -126,6 +126,12 @@ local function Lookup(ctx)
             row = FirstOfKind(byName[ctx.instanceName:lower()], INSTANCE_KINDS, ctx)
             if row then return row, "instance name" end
         end
+        -- The zone inside may have another name than the instance (D-017).
+        if ctx.zone then
+            row = FirstOfKind(byLocalName[ctx.zone], INSTANCE_KINDS, ctx)
+                or (IS_ENGLISH and FirstOfKind(byName[ctx.zone:lower()], INSTANCE_KINDS, ctx))
+            if row then return row, "instance zone" end
+        end
         return nil, "instance"
     end
 

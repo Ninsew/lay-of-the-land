@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The Undergrove counts as Forest, proven by player reports. Thanks to The Hexpert and an anonymous player! (English clients only for now.)
+
 ## 1.4.0 (2026-12-19)
 - Point at the zone name by the minimap to see your biomes, and whether your biome gear is active. Works with the indicator hidden.
 - More settings: the indicator's background and check marks, the zone name's tooltip and its gear lines, gear and swap lines in the banner, how long the banner stays, and the chat line when a buff proves the list wrong.

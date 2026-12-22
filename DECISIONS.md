@@ -255,3 +255,14 @@ the game picks (which depends on where on the screen it was dropped). Changing
 the setting re-saves a moved pill where it stands, so it does not jump. The
 default pill under the minimap lines up with the minimap's matching edge.
 A button and not a dropdown: UIDropDownMenu may be missing or taint on this client.
+
+## D-017 The Undergrove is Forest (2026-12-22)
+The first place added from player reports alone: two reports from different
+saved data show a Forest buff (Stolen Power) in Hyjal Caverns. Wowhead's list
+does not have the place, so it may have more biomes than Forest.
+- The reports give the zone name but not the instance's name, so inside an
+  instance Detect.lua now also tries the zone name, after the ID and the
+  instance name. Only instance and area rows match: outdoor zones still never
+  give their biomes to an instance.
+- No area ID yet, so it matches on English clients only (`/lotl ids` finds it).
+- The Rootspire, Hyjal Summit and Pinnacle of the Dream wait for a second player.

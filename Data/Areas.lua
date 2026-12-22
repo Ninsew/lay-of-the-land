@@ -159,6 +159,7 @@ Area("The Hall of Thanes",        H, U, C)
 Area("Krol'dok Stronghold",       F, MT, C)
 Area("The Shaper's Terrace",      F, M)
 Area("Valanaar",                  F, C)
+Area("The Undergrove",            F) -- not in Wowhead's list; proven by buffs (CONFIRMED.md)
 Area("Zephras Isle",              F, MT)
 
 ---------------------------------------------------------------------------
