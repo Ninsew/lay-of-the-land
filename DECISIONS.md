@@ -187,6 +187,8 @@ The guide never says a subzone replaces its zone; that was our assumption.
   Lordaeron and Gates of Ahn'Qiraj follow by inference. Everlook with a snowy
   item (Snowrunners) would be a good second check.
 - Blackrock Mountain has no single parent zone and keeps its own row.
+- 2026-12-22: a player's reports show a Forest buff (Stolen Power) in Everlook,
+  which Wowhead lists as City only. A second town that has its zone's biome.
 - Instances still never inherit.
 
 ## D-011 Keep a list of proven biomes (2026-12-18)

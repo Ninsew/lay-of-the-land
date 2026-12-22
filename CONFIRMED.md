@@ -4,7 +4,7 @@ Biomes the game itself has proven, by showing the buff of a biome item ("In a
 Desert area, ..."). One buff proves one biome in one place, so each row is a
 place **and** a biome.
 
-**Confirmed: 3 of the 216 place + biome pairs in Wowhead's list, plus 1 pair
+**Confirmed: 40 of the 214 place + biome pairs in Wowhead's list, plus 3 pairs
 the list does not have.**
 
 | Place | Biome | In Wowhead's list | Item (buff) | Proof | Date |
@@ -13,6 +13,45 @@ the list does not have.**
 | Gadgetzan | Desert | No, only City | The Desert Rose (1294646) | Screenshot; buff came back after taking the trinket off and on there; report | 2026-12-18 |
 | Tanaris | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-19 |
 | Durotar | Desert | Yes | The Desert Rose (1294646) | Saved data | 2026-12-19 |
+| Arathi Highlands (The Drowned Reef, Circle of West Binding) | Forest | Yes | Authority (1317999), Stolen Power (1318002) | Reports, 2 players | 2026-12-20 |
+| Ashenvale (The Zoram Strand, Southfury River) | Forest | Yes | Authority (1317999), Stolen Power (1318002) | Reports, 2 players | 2026-12-19 |
+| Azshara (Southfury River) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| Badlands (The Maker's Terrace) | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-20 |
+| Blackmaw Hold | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| Booty Bay | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Darkshore (Twilight Shore) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
+| Darnassus (Tradesmen's Terrace) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
+| Desolace (Nijel's Point) | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-19 |
+| Dire Maul | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Dun Morogh | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Duskwood (The Yorgen Farmstead) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Dustwallow Marsh (Theramore Isle) | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Eastern Plaguelands (Darrowshire) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-20 |
+| Elwynn Forest | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Everlook | Forest | No, only City | Stolen Power (1318002) | Reports, 1 player | 2026-12-19 |
+| Feralas (Lower Wilds) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Feralas (Ruins of Isildien) | Marsh | Yes | Briarwood Reed (1318327) | Report | 2026-12-21 |
+| Hillsbrad Foothills (The Great Sea, Tarren Mill) | Forest | Yes | Authority (1317999), Stolen Power (1318002) | Reports, 2 players | 2026-12-20 |
+| Loch Modan | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Mount Hyjal | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| Riverglades (Bristle Hills) | Marsh | Yes | Briarwood Reed (1318327) | Report | 2026-12-21 |
+| Silverpine Forest (The Shining Strand) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Stonetalon Mountains (The Charred Vale) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
+| Stormwind City (Trade District) | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Stranglethorn Vale (Southern Savage Coast) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Swamp of Sorrows (Itharius's Cave) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Swamp of Sorrows | Marsh | Yes | Briarwood Reed (1318327) | Report | 2026-12-21 |
+| Teldrassil (The Veiled Sea) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
+| Thalanaar | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| The Hinterlands | Forest | Yes | Authority (1317999), Stolen Power (1318002) | Reports, 2 players | 2026-12-20 |
+| The Shaper's Terrace (Walk of Communion) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Thousand Needles | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-20 |
+| Tirisfal Glades | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Un'Goro Crater (Ironstone Plateau) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-20 |
+| Westfall | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Wetlands | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
+| Winterspring (Darkwhisper Gorge) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| The Undergrove (Hyjal Caverns) | Forest | No, dungeon not in it | Stolen Power (1318002) | Reports, 2 players | 2026-12-19 |
 
 ## Most wanted
 
@@ -20,17 +59,23 @@ Tests that would settle the most. Any other biome item helps too.
 
 | Where | With | Why |
 |---|---|---|
-| Everlook | Snowrunners, or another snowy item | Do towns get their zone's biomes, as in Gadgetzan? |
 | Barrow Deeps, room by room | Snowrunners | Can the biome change inside a raid? |
-| Stormwind City, Booty Bay | Rune of the Guard Captain, or another forest item | Towns and capitals in forest zones |
+| The Rootspire, Hyjal Summit, Pinnacle of the Dream, The Undergrove | Any forest item | Not in Wowhead's list; one player saw Forest, a second one settles it |
+| Krol'dok Stronghold | Briarwood Reed | Does it have Riverglades' Marsh? |
 | Any capital or neutral town | Black Horn Necklace | No City proof at all yet |
-| Thousand Needles, Desolace, Silithus | The Desert Rose, mounted | Quick rides, one biome each |
+| Silithus, Blasted Lands | The Desert Rose, mounted | Quick rides, one biome each |
 
 ## Waiting for proof
 
 | Place | Biome | What we have |
 |---|---|---|
 | Barrow Deeps (Sonya's platform) | Snowy | Reddit: Snowrunners active on the platform, not in the corridor before it or the prison |
+| Hyjal Summit (Southern Peaks, Verdant Labyrinth) | Forest | One player, Stolen Power |
+| Pinnacle of the Dream (Dreambound Pinnacle) | Forest | One player, Stolen Power |
+| The Rootspire (The Rootspire, Emerald Antechamber) | Forest | One player, Stolen Power |
+| The Undergrove (The Sunken Monolith, Burial Chamber) | Forest | One player per room, Stolen Power |
+| Krol'dok Stronghold, Riverglades | Marsh | One player, Briarwood Reed. The addon's row for it lacks the zone's Marsh |
+| Orgrimmar (Valley of Strength) | Forest | One player, but contradicted by the same player's reports of no Forest buff there. Probably a leftover buff |
 
 ## No buff seen
 
@@ -42,6 +87,17 @@ mounted, which is enough for The Desert Rose elsewhere.
 | Felwood (Talonbranch Glade) | Desert (not in the list either) | The Desert Rose | 2026-12-18 |
 | Un'Goro Crater (The Marshlands) | Desert (not in the list either) | The Desert Rose | 2026-12-18 |
 | Teldrassil (Rut'theran Village) | Desert (not in the list either) | The Desert Rose | 2026-12-19 |
+
+From player reports (30 s with the item on). None of these is in the addon's
+list either, so they agree with it. No report had a buff missing where the list
+expects one.
+
+| Biome | Item | No buff in |
+|---|---|---|
+| Forest | Cleansed Vilebranch Medallion | Alcaz Prison, Desolace, Ironforge, Maraudon, Razorfen Downs, Uldaman |
+| Forest | Jewel of the Guard Captain | Alterac Mountains, City of Dalaran, Durotar, Gadgetzan, Orgrimmar, Silithus, Tanaris, The Barrens, Undercity |
+| Haunted | Royal Seal of Eldre'Thalas | The Undergrove/Burial Chamber, The Undergrove/Hyjal Caverns |
+| Marsh | Briarwood Reed | Azshara, Deadwind Pass, Durotar, Everlook, Hillsbrad Foothills, Moonglade, Orgrimmar, Silithus, The Barrow Deeps/Seat of the Raven, The Barrow Deeps/Shimmering Cavern, The Barrow Deeps/The Barrow Deeps, The Barrow Deeps/The Shadow Expanse, The Barrow Deeps/Vor'danaar Prison, Tirisfal Glades, Undercity, Winterspring |
 
 ## How to help
 
@@ -64,8 +120,9 @@ Each line is: place, biome, buff and spell ID, subzone, map ID, date, status.
 | `absent` | No buff, and the list does not have the biome either |
 
 36 biome items have a buff the addon can look for (`Data/Items.lua`, from
-Wowhead's database). Only The Desert Rose's has been seen in game by us, so a
-first sighting of any other item's buff is worth reporting too.
+Wowhead's database). Seen in game so far: The Desert Rose (by us), and Authority,
+Stolen Power and Briarwood Reed (player reports). A first sighting of any other
+item's buff is worth reporting too.
 
 ## Rules for this list
 
@@ -78,4 +135,5 @@ first sighting of any other item's buff is worth reporting too.
 
 ## Thanks
 
-Nobody yet. Send a report with a name and you will be the first.
+- The Hexpert
+- Two players who did not leave a name
