@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 (2026-12-22)
 - The Undergrove counts as Forest, proven by player reports. Thanks to The Hexpert and an anonymous player! (English clients only for now.)
 
 ## 1.4.0 (2026-12-19)
