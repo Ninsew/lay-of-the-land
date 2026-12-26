@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.2 (2026-12-26)
 - Hyjal Summit, Pinnacle of the Dream and The Rootspire count as Forest, proven by player reports. Thanks to The Hexpert, eggler, Gotrik Gurnesson/Denethal and an anonymous player! (English clients only for now.)
 
 ## 1.4.1 (2026-12-22)
