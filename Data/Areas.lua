@@ -160,6 +160,9 @@ Area("Krol'dok Stronghold",       F, MT, C)
 Area("The Shaper's Terrace",      F, M)
 Area("Valanaar",                  F, C)
 Area("The Undergrove",            F) -- not in Wowhead's list; proven by buffs (CONFIRMED.md)
+Area("Hyjal Summit",              F) -- not in Wowhead's list; proven by buffs (D-018)
+Area("Pinnacle of the Dream",     F) -- not in Wowhead's list; proven by buffs (D-018)
+Area("The Rootspire",             F) -- not in Wowhead's list; proven by buffs (D-018)
 Area("Zephras Isle",              F, MT)
 
 ---------------------------------------------------------------------------

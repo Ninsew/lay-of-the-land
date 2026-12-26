@@ -4,7 +4,7 @@ Biomes the game itself has proven, by showing the buff of a biome item ("In a
 Desert area, ..."). One buff proves one biome in one place, so each row is a
 place **and** a biome.
 
-**Confirmed: 40 of the 214 place + biome pairs in Wowhead's list, plus 3 pairs
+**Confirmed: 51 of the 214 place + biome pairs in Wowhead's list, plus 6 pairs
 the list does not have.**
 
 | Place | Biome | In Wowhead's list | Item (buff) | Proof | Date |
@@ -18,6 +18,7 @@ the list does not have.**
 | Azshara (Southfury River) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
 | Badlands (The Maker's Terrace) | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-20 |
 | Blackmaw Hold | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| Blackrock Spire | Underground | Yes | Royal Seal of Eldre'Thalas (1318480) | Report | 2026-12-21 |
 | Booty Bay | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
 | Darkshore (Twilight Shore) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
 | Darnassus (Tradesmen's Terrace) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
@@ -25,15 +26,22 @@ the list does not have.**
 | Dire Maul | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
 | Dun Morogh | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
 | Duskwood (The Yorgen Farmstead) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Duskwood | Haunted | Yes | Royal Seal of Eldre'Thalas (1318477) | Report | 2026-12-21 |
 | Dustwallow Marsh (Theramore Isle) | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
 | Eastern Plaguelands (Darrowshire) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-20 |
 | Elwynn Forest | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
-| Everlook | Forest | No, only City | Stolen Power (1318002) | Reports, 1 player | 2026-12-19 |
+| Everlook | Forest | No, only City | Stolen Power (1318002), Authority (1287704) | Reports, 3 players | 2026-12-19 |
+| Felwood | Forest | Yes | Authority (1287704) | Report | 2026-12-20 |
 | Feralas (Lower Wilds) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
 | Feralas (Ruins of Isildien) | Marsh | Yes | Briarwood Reed (1318327) | Report | 2026-12-21 |
 | Hillsbrad Foothills (The Great Sea, Tarren Mill) | Forest | Yes | Authority (1317999), Stolen Power (1318002) | Reports, 2 players | 2026-12-20 |
+| Ironforge | Underground | Yes | Royal Seal of Eldre'Thalas (1318480) | Report | 2026-12-22 |
+| Krol'dok Stronghold | Forest | Yes | Authority (1287704) | Report | 2026-12-20 |
 | Loch Modan | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
 | Mount Hyjal | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
+| Mulgore | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
+| Redridge Mountains (Three Corners) | Forest | Yes | Authority (1287704), Stolen Power (1318002) | Reports, 2 players | 2026-12-19 |
+| Riverglades (Bristle Hills) | Forest | Yes | Authority (1287704) | Report | 2026-12-20 |
 | Riverglades (Bristle Hills) | Marsh | Yes | Briarwood Reed (1318327) | Report | 2026-12-21 |
 | Silverpine Forest (The Shining Strand) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
 | Stonetalon Mountains (The Charred Vale) | Forest | Yes | Authority (1317999) | Report | 2026-12-19 |
@@ -48,10 +56,16 @@ the list does not have.**
 | Thousand Needles | Desert | Yes | The Desert Rose (1294646) | Report | 2026-12-20 |
 | Tirisfal Glades | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-21 |
 | Un'Goro Crater (Ironstone Plateau) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-20 |
+| Undercity (Ruins of Lordaeron) | Underground | Yes | Royal Seal of Eldre'Thalas (1318480) | Report | 2026-12-25 |
+| Wailing Caverns | Underground | Yes | Royal Seal of Eldre'Thalas (1318480) | Report | 2026-12-25 |
+| Western Plaguelands (The Bulwark) | Forest | Yes | Authority (1287704) | Report | 2026-12-22 |
 | Westfall | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
 | Wetlands | Forest | Yes | Authority (1317999) | Report | 2026-12-20 |
 | Winterspring (Darkwhisper Gorge) | Forest | Yes | Stolen Power (1318002) | Report | 2026-12-19 |
-| The Undergrove (Hyjal Caverns) | Forest | No, dungeon not in it | Stolen Power (1318002) | Reports, 2 players | 2026-12-19 |
+| The Undergrove (Hyjal Caverns, The Sunken Monolith, Burial Chamber) | Forest | No, dungeon not in it | Stolen Power (1318002), Authority (1317999) | Reports, 3 players | 2026-12-19 |
+| Hyjal Summit (Southern Peaks, Verdant Labyrinth) | Forest | No, instance not in it | Stolen Power (1318002), Authority (1317999) | Reports, 3 players | 2026-12-19 |
+| Pinnacle of the Dream (Dreambound Pinnacle) | Forest | No, instance not in it | Stolen Power (1318002), Authority (1317999) | Reports, 2 players | 2026-12-20 |
+| The Rootspire (The Rootspire, Emerald Antechamber) | Forest | No, instance not in it | Stolen Power (1318002), Authority (1317999) | Reports, 4 players | 2026-12-19 |
 
 ## Most wanted
 
@@ -60,7 +74,7 @@ Tests that would settle the most. Any other biome item helps too.
 | Where | With | Why |
 |---|---|---|
 | Barrow Deeps, room by room | Snowrunners | Can the biome change inside a raid? |
-| The Rootspire, Hyjal Summit, Pinnacle of the Dream, The Undergrove | Any forest item | Not in Wowhead's list; one player saw Forest, a second one settles it |
+| The Barrow Deeps (Fungi Forest), The Wailing Caverns' outer cave | Any forest item; Royal Seal of Eldre'Thalas (Priest) | One player each saw a biome the list does not have |
 | Krol'dok Stronghold | Briarwood Reed | Does it have Riverglades' Marsh? |
 | Any capital or neutral town | Black Horn Necklace | No City proof at all yet |
 | Silithus, Blasted Lands | The Desert Rose, mounted | Quick rides, one biome each |
@@ -70,12 +84,12 @@ Tests that would settle the most. Any other biome item helps too.
 | Place | Biome | What we have |
 |---|---|---|
 | Barrow Deeps (Sonya's platform) | Snowy | Reddit: Snowrunners active on the platform, not in the corridor before it or the prison |
-| Hyjal Summit (Southern Peaks, Verdant Labyrinth) | Forest | One player, Stolen Power |
-| Pinnacle of the Dream (Dreambound Pinnacle) | Forest | One player, Stolen Power |
-| The Rootspire (The Rootspire, Emerald Antechamber) | Forest | One player, Stolen Power |
-| The Undergrove (The Sunken Monolith, Burial Chamber) | Forest | One player per room, Stolen Power |
 | Krol'dok Stronghold, Riverglades | Marsh | One player, Briarwood Reed. The addon's row for it lacks the zone's Marsh |
-| Orgrimmar (Valley of Strength) | Forest | One player, but contradicted by the same player's reports of no Forest buff there. Probably a leftover buff |
+| Orgrimmar (Valley of Strength) | Forest | One player, but contradicted by four players' reports of no Forest buff there. Probably a leftover buff |
+| The Barrow Deeps (Fungi Forest) | Forest | One player, Authority. The same player had no Forest buff in Shimmering Cavern |
+| The Wailing Caverns (Cavern of Mists, Wailing Caverns), the cave outside the dungeon | Underground | One player, Royal Seal of Eldre'Thalas (1318480). The dungeon itself is Underground in the list |
+| Hyjal Summit (The Undergrove) | Forest, Haunted | One player. Haunted is odd: the same player had no Haunted buff in The Undergrove's rooms |
+| Durotar (Bladefist Bay) | Forest | One player, on map 1415. The same player had no Forest buff elsewhere in Durotar. Probably a leftover buff |
 
 ## No buff seen
 
@@ -94,9 +108,11 @@ expects one.
 
 | Biome | Item | No buff in |
 |---|---|---|
-| Forest | Cleansed Vilebranch Medallion | Alcaz Prison, Desolace, Ironforge, Maraudon, Razorfen Downs, Uldaman |
-| Forest | Jewel of the Guard Captain | Alterac Mountains, City of Dalaran, Durotar, Gadgetzan, Orgrimmar, Silithus, Tanaris, The Barrens, Undercity |
-| Haunted | Royal Seal of Eldre'Thalas | The Undergrove/Burial Chamber, The Undergrove/Hyjal Caverns |
+| Forest | Cleansed Vilebranch Medallion | Alcaz Prison, Desolace, Ironforge, Maraudon, Razorfen Downs, The Barrow Deeps/Shimmering Cavern, Uldaman |
+| Forest | Jewel of the Guard Captain | Alterac Mountains, Blackrock Spire, City of Dalaran, Durotar, Gadgetzan, Onyxia's Lair, Orgrimmar, Silithus, Tanaris, The Barrens, Thunder Bluff, Undercity |
+| Forest | Rune of the Guard Captain | Badlands, Burning Steppes, Orgrimmar, Tanaris |
+| Haunted | Royal Seal of Eldre'Thalas (Paladin) | Blackrock Spire, Durotar, Dustwallow Marsh, Everlook, Hyjal Summit/Southern Peaks, Mount Hyjal, Mulgore, Onyxia's Lair, Orgrimmar, The Undergrove/Burial Chamber, The Undergrove/Hyjal Caverns, Thunder Bluff, Winterspring |
+| Underground | Royal Seal of Eldre'Thalas (Priest) | Alterac Mountains, Ashenvale, Barkskin Burrow, Blasted Lands, Booty Bay, Burning Steppes, Darnassus, Dun Morogh, Dustwallow Marsh, Eastern Plaguelands, Elwynn Forest, Everlook, Feralas, Gadgetzan, Hillsbrad Foothills, Mount Hyjal, Redridge Mountains, Ruins of Lordaeron (4 subzones), Searing Gorge, Shadowfang Keep, Silverpine Forest, Stormwind City, Stranglethorn Vale, Teldrassil, Thalanaar, The Barrens, Thousand Needles, Western Plaguelands, Wetlands, Winterspring |
 | Marsh | Briarwood Reed | Azshara, Deadwind Pass, Durotar, Everlook, Hillsbrad Foothills, Moonglade, Orgrimmar, Silithus, The Barrow Deeps/Seat of the Raven, The Barrow Deeps/Shimmering Cavern, The Barrow Deeps/The Barrow Deeps, The Barrow Deeps/The Shadow Expanse, The Barrow Deeps/Vor'danaar Prison, Tirisfal Glades, Undercity, Winterspring |
 
 ## How to help
@@ -121,7 +137,7 @@ Each line is: place, biome, buff and spell ID, subzone, map ID, date, status.
 
 36 biome items have a buff the addon can look for (`Data/Items.lua`, from
 Wowhead's database). Seen in game so far: The Desert Rose (by us), and Authority,
-Stolen Power and Briarwood Reed (player reports). A first sighting of any other
+Stolen Power, Briarwood Reed and both Royal Seals of Eldre'Thalas (player reports). A first sighting of any other
 item's buff is worth reporting too.
 
 ## Rules for this list
@@ -136,4 +152,8 @@ item's buff is worth reporting too.
 ## Thanks
 
 - The Hexpert
-- Two players who did not leave a name
+- phoenix5323x
+- Gotrik Gurnesson/Denethal
+- eggler
+- Illath Maunahaun
+- Players who did not leave a name

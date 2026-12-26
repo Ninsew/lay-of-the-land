@@ -266,3 +266,12 @@ does not have the place, so it may have more biomes than Forest.
   give their biomes to an instance.
 - No area ID yet, so it matches on English clients only (`/lotl ids` finds it).
 - The Rootspire, Hyjal Summit and Pinnacle of the Dream wait for a second player.
+
+## D-018 Hyjal Summit, Pinnacle of the Dream and The Rootspire are Forest (2026-12-26)
+Added the same way as The Undergrove (D-017): no row in Wowhead's list, but
+Forest buffs (Stolen Power, Authority) in reports from different saved data:
+Hyjal Summit 3 players, The Rootspire 4, Pinnacle of the Dream 2. One Area row
+each, matched by the zone name inside the instance; no area IDs yet, so English
+clients only. Forest only: other biomes there are not tested.
+Still one player and not added: The Barrow Deeps/Fungi Forest (Forest), the
+cave outside Wailing Caverns (Underground), Krol'dok Stronghold (Marsh).
